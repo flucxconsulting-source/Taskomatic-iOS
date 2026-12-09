@@ -1,0 +1,27 @@
+# Secrets & Firebase config (never track)
+GoogleService-Info.plist
+GoogleService-Info*.plist
+*googleusercontent.com*.plist
+*.p12
+*.mobileprovision
+*.cer
+.env
+.env.*
+firebase-debug.log
+firestore-debug.log
+.firebase/
+
+# Xcode / User / Build / Generated
+xcuserdata/
+*.xcuserdata
+*.xcuserstate
+DerivedData/
+build/
+.build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+.DS_Store
+
+# SwiftPM workspace checkouts if any
+.swiftpm/

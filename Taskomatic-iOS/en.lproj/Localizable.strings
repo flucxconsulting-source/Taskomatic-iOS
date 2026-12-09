@@ -1,0 +1,128 @@
+/* English Localization - Taskomatic v0.1.0 */
+
+"app.name" = "Taskomatic";
+"common.ok" = "OK";
+"common.cancel" = "Cancel";
+"common.save" = "Save";
+"common.delete" = "Delete";
+"common.error" = "Error";
+"common.notice" = "Notice";
+"common.done" = "Done";
+
+/* Auth */
+"auth.subtitle" = "Organize daily & cumulative tasks";
+"auth.mode.signIn" = "Sign In";
+"auth.mode.register" = "Register";
+"auth.emailPlaceholder" = "Email address";
+"auth.passwordPlaceholder" = "Password (min 6 chars)";
+"auth.forgotPassword" = "Forgot Password?";
+"auth.googleButton" = "Continue with Google";
+"auth.microsoftButton" = "Continue with Microsoft";
+"auth.missingFields" = "Please enter both email and password.";
+"auth.emailRequired" = "Enter your email address to reset your password.";
+"auth.resetSent" = "Password reset instructions were sent if an account exists for that email.";
+"auth.cancelled" = "Sign-in was cancelled.";
+"auth.notConfigured" = "Firebase configuration (GoogleService-Info.plist for com.okapi.taskomatic) is missing or does not match taskomatic-ios.";
+"auth.googleNotConfigured" = "Google Sign-In client ID is missing from GoogleService-Info.plist.";
+
+/* Tabs */
+"tab.tasks" = "Tasks";
+"tab.devices" = "Device";
+"tab.settings" = "Settings";
+
+/* Task List & Search */
+"tasks.title" = "My Tasks";
+"tasks.searchPlaceholder" = "Search title, description, or date...";
+"tasks.filter.pending" = "Pending";
+"tasks.filter.completed" = "Completed";
+"tasks.filter.all" = "All";
+"tasks.empty.pending" = "No pending tasks. Tap + to create one.";
+"tasks.empty.completed" = "No completed tasks yet.";
+"tasks.empty.all" = "No tasks found. Tap + to create one.";
+"tasks.demoButton" = "Demo";
+"tasks.badge.daily" = "Daily";
+"tasks.badge.reminder" = "Reminder";
+"tasks.missedFormat" = "%d missed day(s)";
+"tasks.dueToday" = "Due today";
+"tasks.completedStatus" = "Completed (misses reset)";
+"tasks.focusAction" = "Start Focus";
+"tasks.focusTitle" = "Focus Session Started";
+"tasks.focusMessage" = "Focus session active for '%@'. Brightness/torch settings can be adjusted in Device tab and will reset when ended.";
+
+/* Task Form */
+"form.newTitle" = "New Task";
+"form.editTitle" = "Edit Task";
+"form.titleLabel" = "Title";
+"form.titlePlaceholder" = "e.g. Read 30 min or Save €1";
+"form.descriptionLabel" = "Description";
+"form.descriptionPlaceholder" = "Optional notes";
+"form.dateLabel" = "Scheduled Date & Time";
+"form.dailySwitch" = "Daily Recurrence";
+"form.reminderSwitch" = "Local Reminder";
+"form.modeLabel" = "Calculation Mode";
+"form.mode.normal" = "Normal";
+"form.mode.cumulative" = "Cumulative";
+"form.mode.percentage" = "Percentage";
+"form.baseLabel" = "Base Quantity (B)";
+"form.unitLabel" = "Unit (e.g. €, min)";
+"form.percentageLabel" = "Daily Increase % (e.g. 50 for 50%)";
+"form.maxLabel" = "Optional Max Cap (>= B)";
+"form.previewLabel" = "Current Calculated Target";
+"form.validation.titleRequired" = "Task title is required.";
+"form.validation.invalidNumber" = "Enter valid positive numbers. Max cap must be >= base quantity.";
+
+/* Calculator Errors */
+"calc.error.invalidBase" = "Base quantity must be a finite number greater than 0.";
+"calc.error.negativeMisses" = "Consecutive missed days cannot be negative.";
+"calc.error.invalidPercentage" = "Percentage rate must be a finite number >= 0.";
+"calc.error.invalidMax" = "Optional max cap must be finite and >= base quantity.";
+
+/* Calculator Demo */
+"demo.title" = "Missed-Day Simulator";
+"demo.banner" = "ISOLATED DEMO — Simulates missed days without changing device clock or real task data.";
+"demo.missedDays" = "Simulated Missed Days (n): %d";
+"demo.simulateComplete" = "Simulate Complete (Reset Misses)";
+"demo.reset" = "Reset Demo";
+"demo.resultFormat" = "Calculated: %@ (Base: %@, n = %d)";
+
+/* Device Controls */
+"device.title" = "iPhone Functions";
+"device.notificationsSection" = "1. UserNotifications";
+"device.notifStatusUnknown" = "Notification permission: Not requested";
+"device.notifStatusGranted" = "Notification permission: Granted";
+"device.notifStatusDenied" = "Notification permission: Denied (check Settings)";
+"device.testNotificationButton" = "Send Test Notification (2s)";
+"device.testNotifScheduled" = "Test notification scheduled for 2 seconds from now.";
+"device.testNotifTitle" = "Taskomatic Reminder";
+"device.testNotifBody" = "Your scheduled Taskomatic check-in is ready.";
+"device.brightnessSection" = "2. Screen Brightness";
+"device.brightnessFormat" = "Brightness: %d%% (original: %d%%)";
+"device.brightnessRestore" = "Restore Original Brightness";
+"device.brightnessSimNotice" = "Simulator Preview: adjusts UIKit screen value in memory only; physical display hardware is not present on Simulator.";
+"device.torchSection" = "3. Flashlight (Torch)";
+"device.torchAvailable" = "Hardware torch available";
+"device.torchUnavailable" = "Hardware torch unavailable (Simulator Preview only — no LED hardware controlled)";
+"device.torchLabel" = "Flashlight";
+"device.torchPreviewOn" = "Simulator Preview: Torch ON (simulated)";
+"device.torchPreviewOff" = "Simulator Preview: Torch OFF";
+"device.sessionSection" = "Task Focus Session";
+"device.sessionIdle" = "Session status: Idle";
+"device.sessionActive" = "Session status: Active (auto-restores brightness & turns torch off on End / Exit)";
+"device.sessionStart" = "Start Focus Session";
+"device.sessionEnd" = "End Session & Restore";
+
+/* Settings */
+"settings.title" = "Settings";
+"settings.accountLabel" = "Signed-in Account";
+"settings.notSignedIn" = "Not signed in";
+"settings.providerLabel" = "Provider: %@";
+"settings.uidLabel" = "UID: %@";
+"settings.languageLabel" = "Localization: EN / ES (follows iOS Language)";
+"settings.demoButton" = "Open Missed-Day Simulator Demo";
+"settings.signOutButton" = "Sign Out";
+"settings.signOutConfirm" = "Sign out of Taskomatic?";
+
+/* API Errors */
+"api.notAuthenticated" = "You must be signed in to sync tasks.";
+"api.invalidResponse" = "Unexpected response from Firestore API.";
+"api.httpError" = "Firestore error (HTTP %d): %@";

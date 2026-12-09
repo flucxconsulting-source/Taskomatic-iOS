@@ -1,24 +1,191 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="13122.16" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="tmk-login-vc">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13104.12"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--View Controller-->
-        <scene sceneID="tne-QT-ifu">
+        <!--Login View Controller-->
+        <scene sceneID="tmk-login-scene">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                <viewController storyboardIdentifier="LoginViewController" id="tmk-login-vc" customClass="LoginViewController" customModule="Taskomatic_iOS" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="tmk-login-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" xcode11CocoaTouchSystemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
-                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <viewLayoutGuide key="safeArea" id="tmk-login-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
                 </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="tmk-login-resp" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="-680" y="-120"/>
+        </scene>
+
+        <!--Main Tab Bar Controller-->
+        <scene sceneID="tmk-tab-scene">
+            <objects>
+                <tabBarController storyboardIdentifier="MainTabBarController" id="tmk-tab-vc" customClass="MainTabBarController" customModule="Taskomatic_iOS" customModuleProvider="target" sceneMemberID="viewController">
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="tmk-tab-bar">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="49"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="tmk-tasks-nav" kind="relationship" relationship="viewControllers" id="tmk-seg-tasks"/>
+                        <segue destination="tmk-device-nav" kind="relationship" relationship="viewControllers" id="tmk-seg-device"/>
+                        <segue destination="tmk-settings-nav" kind="relationship" relationship="viewControllers" id="tmk-seg-settings"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="tmk-tab-resp" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="150" y="-120"/>
+        </scene>
+
+        <!--Tasks Navigation-->
+        <scene sceneID="tmk-tasks-nav-scene">
+            <objects>
+                <navigationController id="tmk-tasks-nav" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Tasks" image="checklist" catalog="system" id="tmk-tasks-tab"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="tmk-tasks-bar">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="tmk-tasks-vc" kind="relationship" relationship="rootViewController" id="tmk-tasks-root"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="tmk-tasks-nav-resp" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1020" y="-760"/>
+        </scene>
+
+        <!--Task List View Controller-->
+        <scene sceneID="tmk-tasks-scene">
+            <objects>
+                <viewController storyboardIdentifier="TaskListViewController" id="tmk-tasks-vc" customClass="TaskListViewController" customModule="Taskomatic_iOS" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="tmk-tasks-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="tmk-tasks-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" title="Tasks" id="tmk-tasks-navitem"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="tmk-tasks-resp" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1820" y="-760"/>
+        </scene>
+
+        <!--Task Edit View Controller-->
+        <scene sceneID="tmk-edit-scene">
+            <objects>
+                <viewController storyboardIdentifier="TaskEditViewController" id="tmk-edit-vc" customClass="TaskEditViewController" customModule="Taskomatic_iOS" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="tmk-edit-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="tmk-edit-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="tmk-edit-resp" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2600" y="-760"/>
+        </scene>
+
+        <!--Device Navigation-->
+        <scene sceneID="tmk-device-nav-scene">
+            <objects>
+                <navigationController id="tmk-device-nav" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Device" image="iphone" catalog="system" id="tmk-device-tab"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="tmk-device-bar">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="tmk-device-vc" kind="relationship" relationship="rootViewController" id="tmk-device-root"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="tmk-device-nav-resp" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1020" y="-120"/>
+        </scene>
+
+        <!--Device Controls View Controller-->
+        <scene sceneID="tmk-device-scene">
+            <objects>
+                <viewController storyboardIdentifier="DeviceControlsViewController" id="tmk-device-vc" customClass="DeviceControlsViewController" customModule="Taskomatic_iOS" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="tmk-device-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="tmk-device-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" title="Device" id="tmk-device-navitem"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="tmk-device-resp" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1820" y="-120"/>
+        </scene>
+
+        <!--Settings Navigation-->
+        <scene sceneID="tmk-settings-nav-scene">
+            <objects>
+                <navigationController id="tmk-settings-nav" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Settings" image="gearshape" catalog="system" id="tmk-settings-tab"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="tmk-settings-bar">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="tmk-settings-vc" kind="relationship" relationship="rootViewController" id="tmk-settings-root"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="tmk-settings-nav-resp" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1020" y="540"/>
+        </scene>
+
+        <!--Settings View Controller-->
+        <scene sceneID="tmk-settings-scene">
+            <objects>
+                <viewController storyboardIdentifier="SettingsViewController" id="tmk-settings-vc" customClass="SettingsViewController" customModule="Taskomatic_iOS" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="tmk-settings-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="tmk-settings-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" title="Settings" id="tmk-settings-navitem"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="tmk-settings-resp" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1820" y="540"/>
+        </scene>
+
+        <!--Calculator Demo View Controller-->
+        <scene sceneID="tmk-demo-scene">
+            <objects>
+                <viewController storyboardIdentifier="CalculatorDemoViewController" id="tmk-demo-vc" customClass="CalculatorDemoViewController" customModule="Taskomatic_iOS" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="tmk-demo-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="tmk-demo-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="tmk-demo-resp" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2600" y="540"/>
         </scene>
     </scenes>
+    <resources>
+        <image name="checklist" catalog="system" width="128" height="107"/>
+        <image name="gearshape" catalog="system" width="128" height="123"/>
+        <image name="iphone" catalog="system" width="112" height="128"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
 </document>

@@ -1,0 +1,128 @@
+/* Spanish Localization - Taskomatic v0.1.0 */
+
+"app.name" = "Taskomatic";
+"common.ok" = "Aceptar";
+"common.cancel" = "Cancelar";
+"common.save" = "Guardar";
+"common.delete" = "Eliminar";
+"common.error" = "Error";
+"common.notice" = "Aviso";
+"common.done" = "Listo";
+
+/* Auth */
+"auth.subtitle" = "Organiza tareas diarias y acumulativas";
+"auth.mode.signIn" = "Iniciar sesión";
+"auth.mode.register" = "Registrarse";
+"auth.emailPlaceholder" = "Correo electrónico";
+"auth.passwordPlaceholder" = "Contraseña (mín. 6 caracteres)";
+"auth.forgotPassword" = "¿Olvidaste tu contraseña?";
+"auth.googleButton" = "Continuar con Google";
+"auth.microsoftButton" = "Continuar con Microsoft";
+"auth.missingFields" = "Introduce tu correo electrónico y contraseña.";
+"auth.emailRequired" = "Introduce tu correo electrónico para restablecer la contraseña.";
+"auth.resetSent" = "Se enviaron instrucciones de restablecimiento si existe una cuenta con ese correo.";
+"auth.cancelled" = "Inicio de sesión cancelado.";
+"auth.notConfigured" = "Falta la configuración de Firebase (GoogleService-Info.plist para com.okapi.taskomatic) o no coincide con taskomatic-ios.";
+"auth.googleNotConfigured" = "Falta el CLIENT_ID de Google Sign-In en GoogleService-Info.plist.";
+
+/* Tabs */
+"tab.tasks" = "Tareas";
+"tab.devices" = "Dispositivo";
+"tab.settings" = "Ajustes";
+
+/* Task List & Search */
+"tasks.title" = "Mis Tareas";
+"tasks.searchPlaceholder" = "Buscar título, descripción o fecha...";
+"tasks.filter.pending" = "Pendientes";
+"tasks.filter.completed" = "Completadas";
+"tasks.filter.all" = "Todas";
+"tasks.empty.pending" = "No hay tareas pendientes. Pulsa + para crear una.";
+"tasks.empty.completed" = "Aún no hay tareas completadas.";
+"tasks.empty.all" = "No se encontraron tareas. Pulsa + para crear una.";
+"tasks.demoButton" = "Demo";
+"tasks.badge.daily" = "Diaria";
+"tasks.badge.reminder" = "Recordatorio";
+"tasks.missedFormat" = "%d día(s) perdido(s)";
+"tasks.dueToday" = "Para hoy";
+"tasks.completedStatus" = "Completada (atrasos reiniciados)";
+"tasks.focusAction" = "Iniciar enfoque";
+"tasks.focusTitle" = "Sesión de enfoque iniciada";
+"tasks.focusMessage" = "Sesión activa para '%@'. Puedes ajustar brillo/linterna en la pestaña Dispositivo y se restaurarán al finalizar.";
+
+/* Task Form */
+"form.newTitle" = "Nueva Tarea";
+"form.editTitle" = "Editar Tarea";
+"form.titleLabel" = "Título";
+"form.titlePlaceholder" = "Ej. Leer 30 min o Ahorrar 1 €";
+"form.descriptionLabel" = "Descripción";
+"form.descriptionPlaceholder" = "Notas opcionales";
+"form.dateLabel" = "Fecha y hora programadas";
+"form.dailySwitch" = "Recurrencia diaria";
+"form.reminderSwitch" = "Recordatorio local";
+"form.modeLabel" = "Modo de cálculo";
+"form.mode.normal" = "Normal";
+"form.mode.cumulative" = "Acumulativa";
+"form.mode.percentage" = "Porcentaje";
+"form.baseLabel" = "Cantidad base (B)";
+"form.unitLabel" = "Unidad (ej. €, min)";
+"form.percentageLabel" = "Incremento diario % (ej. 50 para 50%)";
+"form.maxLabel" = "Límite máximo opcional (>= B)";
+"form.previewLabel" = "Objetivo calculado actual";
+"form.validation.titleRequired" = "El título de la tarea es obligatorio.";
+"form.validation.invalidNumber" = "Introduce números positivos válidos. El máximo debe ser >= cantidad base.";
+
+/* Calculator Errors */
+"calc.error.invalidBase" = "La cantidad base debe ser un número finito mayor que 0.";
+"calc.error.negativeMisses" = "Los días perdidos consecutivos no pueden ser negativos.";
+"calc.error.invalidPercentage" = "El porcentaje debe ser un número finito >= 0.";
+"calc.error.invalidMax" = "El límite máximo debe ser finito y >= cantidad base.";
+
+/* Calculator Demo */
+"demo.title" = "Simulador de Días Perdidos";
+"demo.banner" = "DEMO AISLADA — Simula días perdidos sin cambiar el reloj del dispositivo ni los datos reales.";
+"demo.missedDays" = "Días perdidos simulados (n): %d";
+"demo.simulateComplete" = "Simular completado (Reiniciar atrasos)";
+"demo.reset" = "Reiniciar Demo";
+"demo.resultFormat" = "Calculado: %@ (Base: %@, n = %d)";
+
+/* Device Controls */
+"device.title" = "Funciones del iPhone";
+"device.notificationsSection" = "1. Notificaciones (UserNotifications)";
+"device.notifStatusUnknown" = "Permiso de notificaciones: No solicitado";
+"device.notifStatusGranted" = "Permiso de notificaciones: Concedido";
+"device.notifStatusDenied" = "Permiso de notificaciones: Denegado (revisar Ajustes)";
+"device.testNotificationButton" = "Enviar notificación de prueba (2s)";
+"device.testNotifScheduled" = "Notificación de prueba programada para dentro de 2 segundos.";
+"device.testNotifTitle" = "Recordatorio de Taskomatic";
+"device.testNotifBody" = "Tu revisión programada de Taskomatic está lista.";
+"device.brightnessSection" = "2. Brillo de pantalla";
+"device.brightnessFormat" = "Brillo: %d%% (original: %d%%)";
+"device.brightnessRestore" = "Restaurar brillo original";
+"device.brightnessSimNotice" = "Vista previa de Simulador: ajusta el valor de UIKit en memoria; no hay hardware de pantalla física en el Simulador.";
+"device.torchSection" = "3. Linterna (Torch)";
+"device.torchAvailable" = "Linterna de hardware disponible";
+"device.torchUnavailable" = "Linterna no disponible (solo vista previa de Simulador — sin control LED real)";
+"device.torchLabel" = "Linterna";
+"device.torchPreviewOn" = "Vista previa Simulador: Linterna ENCENDIDA (simulada)";
+"device.torchPreviewOff" = "Vista previa Simulador: Linterna APAGADA";
+"device.sessionSection" = "Sesión de enfoque de tarea";
+"device.sessionIdle" = "Estado de sesión: Inactiva";
+"device.sessionActive" = "Estado de sesión: Activa (restaura brillo y apaga linterna al finalizar o salir)";
+"device.sessionStart" = "Iniciar sesión de enfoque";
+"device.sessionEnd" = "Finalizar y restaurar";
+
+/* Settings */
+"settings.title" = "Ajustes";
+"settings.accountLabel" = "Cuenta conectada";
+"settings.notSignedIn" = "Sesión no iniciada";
+"settings.providerLabel" = "Proveedor: %@";
+"settings.uidLabel" = "UID: %@";
+"settings.languageLabel" = "Idioma: EN / ES (sigue el idioma de iOS)";
+"settings.demoButton" = "Abrir demo simulador de atrasos";
+"settings.signOutButton" = "Cerrar sesión";
+"settings.signOutConfirm" = "¿Cerrar sesión en Taskomatic?";
+
+/* API Errors */
+"api.notAuthenticated" = "Debes iniciar sesión para sincronizar tus tareas.";
+"api.invalidResponse" = "Respuesta inesperada de Firestore API.";
+"api.httpError" = "Error de Firestore (HTTP %d): %@";
