@@ -7,6 +7,7 @@
 //  typed JSON mapping, HTTP error handling, token refresh on 401, and empty results.
 //
 
+import FirebaseCore
 import Foundation
 
 /// Typed errors returned by Firestore REST operations.
@@ -115,19 +116,36 @@ nonisolated enum FirestoreDateCodec {
 
 nonisolated final class APIService: Sendable {
     static let shared = APIService()
-    static let baseURL = "https://firestore.googleapis.com/v1/projects/taskomatic-ios/databases/(default)/documents"
+    static let defaultProjectID = "taskomatic-ios-4d42c"
 
+    static func firestoreBaseURL(projectID: String = defaultProjectID) -> String {
+        "https://firestore.googleapis.com/v1/projects/\(projectID)/databases/(default)/documents"
+    }
+
+    private let baseURLOverride: String?
     private let session: URLSession
     private let tokenProvider: any AuthTokenProviding
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
 
     init(
+        baseURL: String? = nil,
         session: URLSession = .shared,
         tokenProvider: any AuthTokenProviding = AuthService.shared
     ) {
+        self.baseURLOverride = baseURL
         self.session = session
         self.tokenProvider = tokenProvider
+    }
+
+    private func resolvedBaseURL() async -> String {
+        if let baseURLOverride {
+            return baseURLOverride
+        }
+        let configuredProjectID = await MainActor.run {
+            FirebaseApp.app()?.options.projectID
+        }
+        return Self.firestoreBaseURL(projectID: configuredProjectID ?? Self.defaultProjectID)
     }
 
     // MARK: - Public CRUD
@@ -135,7 +153,8 @@ nonisolated final class APIService: Sendable {
     /// Lists all tasks for the signed-in user at `users/{uid}/tasks`.
     func fetchTasks() async throws -> [TaskItem] {
         let uid = try await requireUserID()
-        guard let url = URL(string: "\(Self.baseURL)/users/\(uid)/tasks") else {
+        let baseURL = await resolvedBaseURL()
+        guard let url = URL(string: "\(baseURL)/users/\(uid)/tasks") else {
             throw APIServiceError.invalidURL
         }
 
@@ -150,7 +169,8 @@ nonisolated final class APIService: Sendable {
     /// Creates a new task document at `users/{uid}/tasks?documentId={task.id}`.
     func createTask(_ task: TaskItem) async throws -> TaskItem {
         let uid = try await requireUserID()
-        var components = URLComponents(string: "\(Self.baseURL)/users/\(uid)/tasks")
+        let baseURL = await resolvedBaseURL()
+        var components = URLComponents(string: "\(baseURL)/users/\(uid)/tasks")
         components?.queryItems = [URLQueryItem(name: "documentId", value: task.id)]
         guard let url = components?.url else {
             throw APIServiceError.invalidURL
@@ -166,7 +186,8 @@ nonisolated final class APIService: Sendable {
     /// Updates an existing task document at `users/{uid}/tasks/{task.id}`.
     func updateTask(_ task: TaskItem) async throws -> TaskItem {
         let uid = try await requireUserID()
-        guard let url = URL(string: "\(Self.baseURL)/users/\(uid)/tasks/\(task.id)") else {
+        let baseURL = await resolvedBaseURL()
+        guard let url = URL(string: "\(baseURL)/users/\(uid)/tasks/\(task.id)") else {
             throw APIServiceError.invalidURL
         }
 
@@ -180,7 +201,8 @@ nonisolated final class APIService: Sendable {
     /// Deletes a task document at `users/{uid}/tasks/{taskID}`.
     func deleteTask(id taskID: String) async throws {
         let uid = try await requireUserID()
-        guard let url = URL(string: "\(Self.baseURL)/users/\(uid)/tasks/\(taskID)") else {
+        let baseURL = await resolvedBaseURL()
+        guard let url = URL(string: "\(baseURL)/users/\(uid)/tasks/\(taskID)") else {
             throw APIServiceError.invalidURL
         }
 

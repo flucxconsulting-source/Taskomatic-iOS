@@ -22,7 +22,7 @@
 "auth.emailRequired" = "Introduce tu correo electrónico para restablecer la contraseña.";
 "auth.resetSent" = "Se enviaron instrucciones de restablecimiento si existe una cuenta con ese correo.";
 "auth.cancelled" = "Inicio de sesión cancelado.";
-"auth.notConfigured" = "Falta la configuración de Firebase (GoogleService-Info.plist para com.okapi.taskomatic) o no coincide con taskomatic-ios.";
+"auth.notConfigured" = "Falta la configuración de Firebase (GoogleService-Info.plist para com.okapi.taskomatic) o no es válida.";
 "auth.googleNotConfigured" = "Falta el CLIENT_ID de Google Sign-In en GoogleService-Info.plist.";
 
 /* Tabs */

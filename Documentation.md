@@ -3,11 +3,11 @@
 ## 1. Setup & Configuration
 
 - **Bundle ID**: `com.okapi.taskomatic`
-- **Firebase Project**: `taskomatic-ios` (Project Number `175571988215`)
-- **Firebase iOS App ID**: `1:175571988215:ios:80544e58202d9dfa40adf2`
-- **Firebase Encoded App ID URL Scheme**: `app-1-175571988215-ios-80544e58202d9dfa40adf2` (configured in `Taskomatic-iOS/Info.plist`)
+- **Firebase Project**: `taskomatic-ios-4d42c` (Project Number `425646775505`)
+- **Firebase iOS App ID**: `1:425646775505:ios:35e952c158efe273f779f0`
+- **Firebase Encoded App ID URL Scheme**: `app-1-425646775505-ios-35e952c158efe273f779f0` (configured in `Taskomatic-iOS/Info.plist`)
 - **OAuth Redirect / Callback**: Handled in `AppDelegate.application(_:open:options:)`, `SceneDelegate.scene(_:openURLContexts:)`, and `SceneDelegate.scene(_:willConnectTo:options:)` via `AuthService.shared.handleOpenURL(_:)`.
-- **Secrets Policy**: `.gitignore` excludes `GoogleService-Info*.plist`, `*googleusercontent.com*.plist`, `.env*`, signing keys, `DerivedData/`, and `xcuserdata/`. `AuthService.isPlistValidForTaskomatic()` validates at runtime that any bundled `GoogleService-Info.plist` matches `taskomatic-ios` and `com.okapi.taskomatic` before calling `FirebaseApp.configure()`.
+- **Secrets Policy**: `.gitignore` excludes `GoogleService-Info*.plist`, `*googleusercontent.com*.plist`, `.env*`, signing keys, `DerivedData/`, and `xcuserdata/`. `AuthService.isPlistValidForTaskomatic()` validates at runtime that any bundled `GoogleService-Info.plist` matches `com.okapi.taskomatic` and has a non-empty `PROJECT_ID` before calling `FirebaseApp.configure()`.
 
 ## 2. Architecture & Firestore REST API
 
@@ -24,8 +24,8 @@ Taskomatic uses standard UIKit + Storyboard scenes (`Main.storyboard`) and simpl
 
 ### Firestore REST Endpoints (`APIService.swift`)
 
-Base URL:
-`https://firestore.googleapis.com/v1/projects/taskomatic-ios/databases/(default)/documents`
+Base URL (dynamically resolved from `FirebaseApp.app()?.options.projectID`, defaulting to `taskomatic-ios-4d42c`):
+`https://firestore.googleapis.com/v1/projects/taskomatic-ios-4d42c/databases/(default)/documents`
 
 All requests attach `Authorization: Bearer <Firebase ID Token>`. On HTTP `401`, `APIService` forces a Firebase ID token refresh once and retries.
 
@@ -78,21 +78,22 @@ Accessible from the Tasks toolbar (`Demo`) or Settings (`Open Missed-Day Simulat
 
 | Area | Status | Notes |
 | :--- | :--- | :--- |
-| `xcodebuild` Build & Link (App + Tests) | **PASS** | Built `Taskomatic-iOS` and `Taskomatic-iOSTests` with `FirebaseAuth` and `GoogleSignIn` SPM packages |
-| Unit Tests (`Taskomatic_iOSTests` — 12 tests) | **PASS** | Calculator (€1/3 misses = €4, 30m@50%/1 miss = 45, 4 misses = 90 capped at 60), validation errors, calendar-day derivation & no double-count, recurrence rollover, search/filter, `APIService` mock CRUD + empty `{}` + 401 refresh + 403 error, Simulator torch preview/restore, EN/ES localization key parity |
-| Live Email / Google / Microsoft Login | **BLOCKED** | Missing `GoogleService-Info.plist` for `taskomatic-ios` (`com.okapi.taskomatic`) and `REVERSED_CLIENT_ID`; `~/Downloads/GoogleService-Info.plist` belongs to `login-ios-3d1c3` (`com.example.LoginApp`) |
-| Live Cloud CRUD / Cross-Account Isolation / 2nd Simulator | **BLOCKED** | Blocked pending valid `GoogleService-Info.plist` and live Firebase Auth session |
-| Firestore Rules Deployment (`taskomatic-ios`) | **BLOCKED** | Local Firebase CLI has no authenticated session (`firebase login` required for `flucx.consulting@gmail.com`) |
+| `xcodebuild` Build & Link (App + Tests) | **PASS** | Built `Taskomatic-iOS` and `Taskomatic-iOSTests` with `FirebaseAuth`, `GoogleSignIn`, and bundled `GoogleService-Info.plist` for `taskomatic-ios-4d42c` |
+| Unit Tests (`Taskomatic_iOSTests` — 13 tests) | **PASS** | Calculator (€1/3 misses = €4, 30m@50%/1 miss = 45, 4 misses = 90 capped at 60), validation errors, calendar-day derivation & no double-count, recurrence rollover, search/filter, `APIService` mock CRUD + empty `{}` + 401 refresh + 403 error, Simulator torch preview/restore, EN/ES localization key parity, `GoogleService-Info.plist` & URL scheme validation |
+| Live Firebase Smoke Check (`taskomatic-ios-4d42c`) | **PARTIAL / BLOCKED** | Unauthenticated Firestore read returned `403 Missing or insufficient permissions` (Firestore reachable); `accounts:signUp` returned `400 OPERATION_NOT_ALLOWED` (Email/Password provider not yet enabled in `taskomatic-ios-4d42c` Console) |
+| Live Google / Microsoft Login | **BLOCKED** | `GoogleService-Info.plist` has no `CLIENT_ID` / `REVERSED_CLIENT_ID` yet; Google & Microsoft providers must be enabled in `taskomatic-ios-4d42c` Authentication Console |
+| Live Cloud CRUD / Cross-Account Isolation / 2nd Simulator | **BLOCKED** | Blocked pending enabling Auth providers and publishing `firestore.rules` on `taskomatic-ios-4d42c` |
+| Firestore Rules Deployment (`taskomatic-ios-4d42c`) | **BLOCKED** | Local Firebase CLI has no authenticated session (`firebase login` required for `gregory.ravestijn.loyalty@gmail.com`) |
 
 ## 6. Known Limitations
 
 - Simulator lacks physical LED flash hardware (`AVCaptureDevice` torch) and physical display backlight; Simulator UI explicitly labels these as previews.
-- `GoogleService-Info.plist` for `taskomatic-ios` must be supplied locally before live Firebase Authentication, Google Sign-In, Microsoft OAuth, or live Firestore API calls can execute.
-- `firestore.rules` syntax and behavior should be validated via Firebase Emulator / Console Rules Playground once Firebase CLI is authenticated.
+- In the newly created Firebase project `taskomatic-ios-4d42c`, Authentication providers (Email/Password, Google, Microsoft) must be enabled in Firebase Console, and `GoogleService-Info.plist` must be re-downloaded once Google Sign-In is enabled so `CLIENT_ID` and `REVERSED_CLIENT_ID` are included.
+- `firestore.rules` must be published to `taskomatic-ios-4d42c` via Firebase Console or authenticated `firebase deploy --only firestore:rules`.
 
 ## 7. Future Roadmap
 
-- Add XCUITest end-to-end flows once `GoogleService-Info.plist` and test credentials are provisioned.
+- Add XCUITest end-to-end flows once Authentication providers and rules are active on `taskomatic-ios-4d42c`.
 - Offline task cache / optimistic queue for flaky networks.
 - Custom weekly recurrence schedules and task categories/tags.
 - Apple Watch / WidgetKit companion summary (out of scope for v0.1.0).

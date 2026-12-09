@@ -22,7 +22,7 @@
 "auth.emailRequired" = "Enter your email address to reset your password.";
 "auth.resetSent" = "Password reset instructions were sent if an account exists for that email.";
 "auth.cancelled" = "Sign-in was cancelled.";
-"auth.notConfigured" = "Firebase configuration (GoogleService-Info.plist for com.okapi.taskomatic) is missing or does not match taskomatic-ios.";
+"auth.notConfigured" = "Firebase configuration (GoogleService-Info.plist for com.okapi.taskomatic) is missing or invalid.";
 "auth.googleNotConfigured" = "Google Sign-In client ID is missing from GoogleService-Info.plist.";
 
 /* Tabs */

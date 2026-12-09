@@ -50,21 +50,21 @@ nonisolated protocol AuthTokenProviding: Sendable {
 final class AuthService: AuthTokenProviding {
     static let shared = AuthService()
 
-    static let expectedProjectID = "taskomatic-ios"
     static let expectedBundleID = "com.okapi.taskomatic"
-    static let expectedEncodedAppIDScheme = "app-1-175571988215-ios-80544e58202d9dfa40adf2"
+    static let defaultProjectID = "taskomatic-ios-4d42c"
+    static let defaultEncodedAppIDScheme = "app-1-425646775505-ios-35e952c158efe273f779f0"
 
     private init() {}
 
-    /// Verifies GoogleService-Info.plist exists and belongs to taskomatic-ios.
+    /// Verifies GoogleService-Info.plist exists and matches com.okapi.taskomatic.
     static func isPlistValidForTaskomatic() -> Bool {
         guard let path = Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist"),
               let dict = NSDictionary(contentsOfFile: path) as? [String: Any],
-              let projectID = dict["PROJECT_ID"] as? String,
+              let projectID = dict["PROJECT_ID"] as? String, !projectID.isEmpty,
               let bundleID = dict["BUNDLE_ID"] as? String else {
             return false
         }
-        return projectID == expectedProjectID && bundleID == expectedBundleID
+        return bundleID == expectedBundleID
     }
 
     /// Configures Firebase if the valid Taskomatic plist is present in the bundle.
@@ -76,6 +76,14 @@ final class AuthService: AuthTokenProviding {
 
     var isFirebaseConfigured: Bool {
         FirebaseApp.app() != nil
+    }
+
+    /// Encoded Firebase App ID URL scheme (`app-1-<num>-ios-<hash>`) derived from configured Firebase options.
+    var activeEncodedAppIDScheme: String {
+        guard let googleAppID = FirebaseApp.app()?.options.googleAppID, !googleAppID.isEmpty else {
+            return Self.defaultEncodedAppIDScheme
+        }
+        return "app-" + googleAppID.replacingOccurrences(of: ":", with: "-")
     }
 
     var currentUser: User? {
@@ -168,8 +176,9 @@ final class AuthService: AuthTokenProviding {
 
     func signInWithMicrosoft() async throws {
         guard isFirebaseConfigured else { throw AuthServiceError.firebaseNotConfigured }
-        guard Self.hasRegisteredURLScheme(Self.expectedEncodedAppIDScheme) else {
-            throw AuthServiceError.custom("Missing URL scheme \(Self.expectedEncodedAppIDScheme) in Info.plist.")
+        let scheme = activeEncodedAppIDScheme
+        guard Self.hasRegisteredURLScheme(scheme) else {
+            throw AuthServiceError.custom("Missing URL scheme \(scheme) in Info.plist.")
         }
 
         let provider = OAuthProvider(providerID: "microsoft.com")

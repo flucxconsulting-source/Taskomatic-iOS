@@ -13,16 +13,17 @@ Taskomatic is a beginner-friendly iPhone UIKit training app for daily and cumula
    - Unit Tests: `Taskomatic-iOSTests` (`XCTest`)
 
 2. **Firebase Configuration (Not Tracked in Git)**
-   - Download `GoogleService-Info.plist` for Firebase project `taskomatic-ios` (project number `175571988215`, iOS app `1:175571988215:ios:80544e58202d9dfa40adf2`, bundle `com.okapi.taskomatic`).
+   - Firebase Project ID: `taskomatic-ios-4d42c` (iOS App ID `1:425646775505:ios:35e952c158efe273f779f0`, bundle `com.okapi.taskomatic`).
    - Place `GoogleService-Info.plist` in `Taskomatic-iOS/GoogleService-Info.plist` (ignored by `.gitignore`).
-   - Add the `REVERSED_CLIENT_ID` from `GoogleService-Info.plist` to `CFBundleURLSchemes` in `Taskomatic-iOS/Info.plist` alongside the Firebase Encoded App ID scheme `app-1-175571988215-ios-80544e58202d9dfa40adf2` (already registered).
+   - Registered Firebase Encoded App ID URL scheme in `Taskomatic-iOS/Info.plist`: `app-1-425646775505-ios-35e952c158efe273f779f0`.
+   - When enabling **Google Sign-In** in Firebase Console, download the updated `GoogleService-Info.plist` containing `CLIENT_ID` and `REVERSED_CLIENT_ID`, and add `REVERSED_CLIENT_ID` to `CFBundleURLSchemes` in `Taskomatic-iOS/Info.plist`.
 
 3. **Firestore Security Rules**
-   - Rules live in [`firestore.rules`](firestore.rules) and [`firebase.json`](firebase.json).
+   - Rules live in [`firestore.rules`](firestore.rules), [`firebase.json`](firebase.json), and [`.firebaserc`](.firebaserc).
    - Authenticated users can only read and write `users/{uid}/tasks/{taskId}` where `request.auth.uid == uid`; all other paths are denied.
    - Deploy from CLI once authenticated (`firebase login`):
      ```bash
-     firebase deploy --only firestore:rules --project taskomatic-ios
+     firebase deploy --only firestore:rules --project taskomatic-ios-4d42c
      ```
    - Or paste the contents of `firestore.rules` into **Firebase Console → Firestore Database → Rules → Publish**.
 
@@ -31,7 +32,7 @@ Taskomatic is a beginner-friendly iPhone UIKit training app for daily and cumula
 - [`Task.swift`](Taskomatic-iOS/Taskomatic-iOS/Task.swift): `TaskItem` `Codable` model, search (`title`, `description`, `scheduledDate`), pending/completed/all filtering, full completion toggle, and next-day daily recurrence reconciliation.
 - [`CumulativeTaskCalculator.swift`](Taskomatic-iOS/Taskomatic-iOS/CumulativeTaskCalculator.swift): Pure Swift calculation engine for `.normal`, `.cumulative`, and `.percentage` tasks with optional cap `max >= B` and deterministic calendar-day missed-day derivation.
 - [`AuthService.swift`](Taskomatic-iOS/Taskomatic-iOS/AuthService.swift): Email/Password sign-in, registration, password reset, Google Sign-In (`GIDSignIn`), Microsoft OAuth (`OAuthProvider("microsoft.com")`), URL callbacks, and ID token refresh.
-- [`APIService.swift`](Taskomatic-iOS/Taskomatic-iOS/APIService.swift): `URLSession` + `Codable` Firestore REST client (`GET`/`POST`/`PATCH`/`DELETE`) targeting `https://firestore.googleapis.com/v1/projects/taskomatic-ios/databases/(default)/documents` with automatic 401 token refresh retry.
+- [`APIService.swift`](Taskomatic-iOS/Taskomatic-iOS/APIService.swift): `URLSession` + `Codable` Firestore REST client (`GET`/`POST`/`PATCH`/`DELETE`) targeting `https://firestore.googleapis.com/v1/projects/taskomatic-ios-4d42c/databases/(default)/documents` with automatic 401 token refresh retry.
 - [`DeviceService.swift`](Taskomatic-iOS/Taskomatic-iOS/DeviceService.swift): `UserNotifications` reminders/test alert, UIKit screen brightness slider & restore, and `AVFoundation` torch toggle with explicit Simulator preview fallback.
 - View Controllers: `LoginViewController`, `MainTabBarController`, `TaskListViewController`, `TaskEditViewController`, `DeviceControlsViewController`, `SettingsViewController`, and `CalculatorDemoViewController`.
 
