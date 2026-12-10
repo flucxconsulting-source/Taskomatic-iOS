@@ -5,9 +5,11 @@
 - **Bundle ID**: `com.okapi.taskomatic`
 - **Firebase Project**: `taskomatic-ios-4d42c` (Project Number `425646775505`)
 - **Firebase iOS App ID**: `1:425646775505:ios:35e952c158efe273f779f0`
-- **Firebase Encoded App ID URL Scheme**: `app-1-425646775505-ios-35e952c158efe273f779f0` (configured in `Taskomatic-iOS/Info.plist`)
+- **URL Schemes (`Taskomatic-iOS/Info.plist`)**:
+  - Firebase Encoded App ID Scheme (Microsoft / Firebase Auth OAuth): `app-1-425646775505-ios-35e952c158efe273f779f0`
+  - Google Reversed Client ID Scheme (`GoogleSignIn`): `com.googleusercontent.apps.425646775505-hq2akajvd0qfr9425lncn8fiag2rrs1k`
 - **OAuth Redirect / Callback**: Handled in `AppDelegate.application(_:open:options:)`, `SceneDelegate.scene(_:openURLContexts:)`, and `SceneDelegate.scene(_:willConnectTo:options:)` via `AuthService.shared.handleOpenURL(_:)`.
-- **Secrets Policy**: `.gitignore` excludes `GoogleService-Info*.plist`, `*googleusercontent.com*.plist`, `.env*`, signing keys, `DerivedData/`, and `xcuserdata/`. `AuthService.isPlistValidForTaskomatic()` validates at runtime that any bundled `GoogleService-Info.plist` matches `com.okapi.taskomatic` and has a non-empty `PROJECT_ID` before calling `FirebaseApp.configure()`.
+- **Secrets Policy**: `.gitignore` excludes `GoogleService-Info*.plist`, `*googleusercontent.com*.plist`, `.env*`, signing keys, `DerivedData/`, and `xcuserdata/`. `AuthService.isPlistValidForTaskomatic()` validates at runtime that the bundled `GoogleService-Info.plist` matches `com.okapi.taskomatic` and has a non-empty `PROJECT_ID` before calling `FirebaseApp.configure()`.
 
 ## 2. Architecture & Firestore REST API
 
@@ -40,11 +42,15 @@ All requests attach `Authorization: Bearer <Firebase ID Token>`. On HTTP `401`, 
 
 ```javascript
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Only authenticated users may access their own tasks collection.
     match /users/{uid}/tasks/{taskId} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
+
+    // Deny all other documents and cross-account paths by default.
     match /{document=**} {
       allow read, write: if false;
     }
@@ -59,7 +65,7 @@ Implemented in `CumulativeTaskCalculator.swift` using `Double` quantities, integ
 - **Normal**: $\text{target} = B$
 - **Cumulative**: $\text{target} = B \times (1 + n)$
 - **Percentage**: $\text{target} = B \times (1 + p \times n)$
-- **Optional Cap**: If `maxQuantity` is set ($ \ge B $), returns $\min(\text{target}, \text{maxQuantity})$.
+- **Optional Cap**: If `maxQuantity` is set ($\ge B$), returns $\min(\text{target}, \text{maxQuantity})$.
 - **Missed-Day Derivation**: Computed deterministically via `Calendar(identifier: .gregorian)` `startOfDay(for:)` between `scheduledDate` and `referenceDate` in an explicit `TimeZone`. Completing a task sets `isCompleted = true` (no partial completion) and resets $n = 0$.
 - **Daily Recurrence**: On a new calendar day after `completedAt`, `TaskItem.reconciledForNewDay` advances `scheduledDate` to the next day (preserving scheduled time) and resets `isCompleted = false`. Because $n$ is derived from stored dates rather than incremented counters, relaunching or opening on a second device never double-counts.
 
@@ -78,22 +84,22 @@ Accessible from the Tasks toolbar (`Demo`) or Settings (`Open Missed-Day Simulat
 
 | Area | Status | Notes |
 | :--- | :--- | :--- |
-| `xcodebuild` Build & Link (App + Tests) | **PASS** | Built `Taskomatic-iOS` and `Taskomatic-iOSTests` with `FirebaseAuth`, `GoogleSignIn`, and bundled `GoogleService-Info.plist` for `taskomatic-ios-4d42c` |
-| Unit Tests (`Taskomatic_iOSTests` — 13 tests) | **PASS** | Calculator (€1/3 misses = €4, 30m@50%/1 miss = 45, 4 misses = 90 capped at 60), validation errors, calendar-day derivation & no double-count, recurrence rollover, search/filter, `APIService` mock CRUD + empty `{}` + 401 refresh + 403 error, Simulator torch preview/restore, EN/ES localization key parity, `GoogleService-Info.plist` & URL scheme validation |
-| Live Firebase Smoke Check (`taskomatic-ios-4d42c`) | **PARTIAL / BLOCKED** | Unauthenticated Firestore read returned `403 Missing or insufficient permissions` (Firestore reachable); `accounts:signUp` returned `400 OPERATION_NOT_ALLOWED` (Email/Password provider not yet enabled in `taskomatic-ios-4d42c` Console) |
-| Live Google / Microsoft Login | **BLOCKED** | `GoogleService-Info.plist` has no `CLIENT_ID` / `REVERSED_CLIENT_ID` yet; Google & Microsoft providers must be enabled in `taskomatic-ios-4d42c` Authentication Console |
-| Live Cloud CRUD / Cross-Account Isolation / 2nd Simulator | **BLOCKED** | Blocked pending enabling Auth providers and publishing `firestore.rules` on `taskomatic-ios-4d42c` |
-| Firestore Rules Deployment (`taskomatic-ios-4d42c`) | **BLOCKED** | Local Firebase CLI has no authenticated session (`firebase login` required for `gregory.ravestijn.loyalty@gmail.com`) |
+| `xcodebuild` Build & Link (App + Tests) | **PASS** | Built `Taskomatic-iOS` and `Taskomatic-iOSTests` with `FirebaseAuth`, `GoogleSignIn`, updated `GoogleService-Info.plist` (`CLIENT_ID` + `REVERSED_CLIENT_ID`), and `Info.plist` URL schemes |
+| Unit & Mocked Integration Tests (`Taskomatic_iOSTests`) | **PASS** | All 14 tests passed on `iPhone 18 Pro` (`0` failures): calculator (€1/3 misses = €4, 30m@50%/1 miss = 45, 4 misses = 90 capped at 60), validation errors, calendar-day derivation & no double-count, recurrence rollover, search/filter, `APIService` mock CRUD + empty `{}` + `401` refresh + `403` error, Simulator torch preview/restore, EN/ES localization key parity, `GoogleService-Info.plist` & URL schemes |
+| Live Firebase Email/Password Auth & Password Reset (`taskomatic-ios-4d42c`) | **PASS** | Verified live via `identitytoolkit.googleapis.com` (`signUp` `200`, `signInWithPassword` `200`, `sendOobCode` password reset `200`) and via `AuthService.shared` in `testLiveFirebaseAuthAndFirestoreEndToEndSync` |
+| Live Cloud CRUD, Rules & Cross-Account Isolation (`taskomatic-ios-4d42c`) | **PASS** | Verified `GET`/`POST`/`PATCH`/`DELETE` on `users/{uid}/tasks/{taskId}` returning `200`, cross-account read/write returning `HTTP 403 Missing or insufficient permissions.`, and unauthenticated read returning `HTTP 403` |
+| Second Simulator Verification (`iPhone 18 Pro Max`) | **PASS** | Ran `testBundleURLSchemeAndPlistConfiguration` and `testLiveFirebaseAuthAndFirestoreEndToEndSync` cleanly on `iPhone 18 Pro Max` (`2` tests, `0` failures) |
+| Google & Microsoft Provider Configuration Check | **PASS (Config) / NOT RUN (Interactive UI)** | `accounts:createAuthUri` returned `200` with `authUri` for both `google.com` and `microsoft.com`, `CLIENT_ID` and `REVERSED_CLIENT_ID` are bundled and registered; interactive browser OAuth login requires manual human sign-in in Simulator |
+| Physical Torch / Backlight Hardware Control | **NOT RUN (Simulator Only)** | Verified via `DeviceService` Simulator Preview & focus-session restore fallback |
 
 ## 6. Known Limitations
 
 - Simulator lacks physical LED flash hardware (`AVCaptureDevice` torch) and physical display backlight; Simulator UI explicitly labels these as previews.
-- In the newly created Firebase project `taskomatic-ios-4d42c`, Authentication providers (Email/Password, Google, Microsoft) must be enabled in Firebase Console, and `GoogleService-Info.plist` must be re-downloaded once Google Sign-In is enabled so `CLIENT_ID` and `REVERSED_CLIENT_ID` are included.
-- `firestore.rules` must be published to `taskomatic-ios-4d42c` via Firebase Console or authenticated `firebase deploy --only firestore:rules`.
+- Google Sign-In and Microsoft OAuth interactive browser flows require manual user credentials in Simulator (`ASWebAuthenticationSession` / Google Sign-In sheet).
 
 ## 7. Future Roadmap
 
-- Add XCUITest end-to-end flows once Authentication providers and rules are active on `taskomatic-ios-4d42c`.
+- Add XCUITest end-to-end UI flows.
 - Offline task cache / optimistic queue for flaky networks.
 - Custom weekly recurrence schedules and task categories/tags.
 - Apple Watch / WidgetKit companion summary (out of scope for v0.1.0).

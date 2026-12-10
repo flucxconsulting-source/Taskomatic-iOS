@@ -10,13 +10,14 @@ Taskomatic is a beginner-friendly iPhone UIKit training app for daily and cumula
    - Storyboards: `Taskomatic-iOS/Base.lproj/Main.storyboard` and `Taskomatic-iOS/Base.lproj/LaunchScreen.storyboard`
    - Swift Package Manager dependencies: `FirebaseAuth` (`12.19.3+`) and `GoogleSignIn` (`10.1.0+`)
    - Localization: English (`en`) and Spanish (`es`) via `Localizable.strings`
-   - Unit Tests: `Taskomatic-iOSTests` (`XCTest`)
+   - Unit & Integration Tests: `Taskomatic-iOSTests` (`XCTest`)
 
 2. **Firebase Configuration (Not Tracked in Git)**
    - Firebase Project ID: `taskomatic-ios-4d42c` (iOS App ID `1:425646775505:ios:35e952c158efe273f779f0`, bundle `com.okapi.taskomatic`).
    - Place `GoogleService-Info.plist` in `Taskomatic-iOS/GoogleService-Info.plist` (ignored by `.gitignore`).
-   - Registered Firebase Encoded App ID URL scheme in `Taskomatic-iOS/Info.plist`: `app-1-425646775505-ios-35e952c158efe273f779f0`.
-   - When enabling **Google Sign-In** in Firebase Console, download the updated `GoogleService-Info.plist` containing `CLIENT_ID` and `REVERSED_CLIENT_ID`, and add `REVERSED_CLIENT_ID` to `CFBundleURLSchemes` in `Taskomatic-iOS/Info.plist`.
+   - Registered URL schemes in `Taskomatic-iOS/Info.plist`:
+     - Encoded Firebase App ID scheme: `app-1-425646775505-ios-35e952c158efe273f779f0`
+     - Google Reversed Client ID scheme: `com.googleusercontent.apps.425646775505-hq2akajvd0qfr9425lncn8fiag2rrs1k`
 
 3. **Firestore Security Rules**
    - Rules live in [`firestore.rules`](firestore.rules), [`firebase.json`](firebase.json), and [`.firebaserc`](.firebaserc).

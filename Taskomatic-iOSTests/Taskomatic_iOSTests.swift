@@ -6,6 +6,7 @@
 //  APIService Firestore REST mapping/auth/errors, DeviceService, and EN/ES localization.
 //
 
+import FirebaseAuth
 import XCTest
 @testable import Taskomatic_iOS
 
@@ -266,9 +267,95 @@ final class Taskomatic_iOSTests: XCTestCase {
 
     func testBundleURLSchemeAndPlistConfiguration() throws {
         XCTAssertTrue(AuthService.isPlistValidForTaskomatic())
+        let plistPath = try XCTUnwrap(Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist"))
+        let plistDict = try XCTUnwrap(NSDictionary(contentsOfFile: plistPath) as? [String: Any])
+        let reversedClientID = try XCTUnwrap(plistDict["REVERSED_CLIENT_ID"] as? String)
+        let clientID = try XCTUnwrap(plistDict["CLIENT_ID"] as? String)
+        XCTAssertFalse(clientID.isEmpty)
+
         let urlTypes = try XCTUnwrap(Bundle.main.object(forInfoDictionaryKey: "CFBundleURLTypes") as? [[String: Any]])
         let allSchemes = urlTypes.flatMap { $0["CFBundleURLSchemes"] as? [String] ?? [] }
         XCTAssertTrue(allSchemes.contains("app-1-425646775505-ios-35e952c158efe273f779f0"))
+        XCTAssertTrue(allSchemes.contains(reversedClientID))
+    }
+
+    // MARK: - Live Firebase Integration Test
+
+    @MainActor
+    func testLiveFirebaseAuthAndFirestoreEndToEndSync() async throws {
+        try XCTSkipUnless(
+            AuthService.isPlistValidForTaskomatic(),
+            "GoogleService-Info.plist missing or mismatched; skipping live Firebase integration test."
+        )
+
+        let timestamp = Int(Date().timeIntervalSince1970)
+        let suffix = UUID().uuidString.prefix(6).lowercased()
+        let userAEmail = "taskomatic.e2e.a.\(timestamp).\(suffix)@example.com"
+        let userBEmail = "taskomatic.e2e.b.\(timestamp).\(suffix)@example.com"
+        let password = "Taskomatic!2026"
+
+        try? AuthService.shared.signOut()
+
+        // 1. Register User A and create + verify a cumulative task in Firestore
+        try await AuthService.shared.register(email: userAEmail, password: password)
+        guard let uidA = await AuthService.shared.currentUserID() else {
+            XCTFail("Expected signed-in uid for User A")
+            return
+        }
+
+        let created = try await APIService.shared.createTask(
+            TaskItem(
+                title: "Save €1 E2E",
+                details: "Live integration check",
+                isDailyRecurring: true,
+                calculationMode: .cumulative,
+                baseQuantity: 1,
+                unitLabel: "€"
+            )
+        )
+        XCTAssertEqual(created.title, "Save €1 E2E")
+
+        let initialFetch = try await APIService.shared.fetchTasks()
+        XCTAssertTrue(initialFetch.contains(where: { $0.id == created.id && $0.isCompleted == false }))
+
+        let updated = try await APIService.shared.updateTask(created.toggledCompletion(at: Date()))
+        XCTAssertTrue(updated.isCompleted)
+
+        try AuthService.shared.signOut()
+
+        // 2. Register User B and verify account isolation (empty task list + HTTP 403 on User A path)
+        try await AuthService.shared.register(email: userBEmail, password: password)
+        let userBTasks = try await APIService.shared.fetchTasks()
+        XCTAssertTrue(userBTasks.isEmpty)
+
+        let userBToken = try await AuthService.shared.idToken(forcingRefresh: false)
+        let crossAccountURL = URL(string: "\(APIService.firestoreBaseURL())/users/\(uidA)/tasks")!
+        var crossRequest = URLRequest(url: crossAccountURL)
+        crossRequest.setValue("Bearer \(userBToken)", forHTTPHeaderField: "Authorization")
+        let (_, crossResponse) = try await URLSession.shared.data(for: crossRequest)
+        let crossHTTP = try XCTUnwrap(crossResponse as? HTTPURLResponse)
+        XCTAssertEqual(crossHTTP.statusCode, 403)
+
+        // Delete User B test account
+        if let userB = AuthService.shared.currentUser {
+            try await userB.delete()
+        }
+        try? AuthService.shared.signOut()
+
+        // 3. Re-authenticate User A (second session) and verify persisted update + cleanup
+        try await AuthService.shared.signIn(email: userAEmail, password: password)
+        let syncedFetch = try await APIService.shared.fetchTasks()
+        let persisted = try XCTUnwrap(syncedFetch.first(where: { $0.id == created.id }))
+        XCTAssertTrue(persisted.isCompleted)
+
+        try await APIService.shared.deleteTask(id: created.id)
+        let afterDelete = try await APIService.shared.fetchTasks()
+        XCTAssertFalse(afterDelete.contains(where: { $0.id == created.id }))
+
+        if let userA = AuthService.shared.currentUser {
+            try await userA.delete()
+        }
+        try? AuthService.shared.signOut()
     }
 }
 
