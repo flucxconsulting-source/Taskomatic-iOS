@@ -3,21 +3,19 @@
 //  Taskomatic-iOS
 //
 //  Displays user's Taskomatic tasks with search (title/description/date),
-//  Pending/Completed/All filters, completion toggle, CRUD, focus action,
-//  and access to the isolated Missed-Day Simulator Demo.
+//  Pending/Completed/All filters, completion toggle, CRUD, and focus action.
+//  UI layout and controls are defined visually in Main.storyboard.
 //
 
 import UIKit
 
 class TaskListViewController: UIViewController, UITableViewDataSource, UITableViewDelegate, UISearchResultsUpdating {
 
-    private let filterControl = UISegmentedControl(items: [
-        L("tasks.filter.pending"),
-        L("tasks.filter.completed"),
-        L("tasks.filter.all")
-    ])
-    private let tableView = UITableView(frame: .zero, style: .insetGrouped)
-    private let emptyLabel = UILabel()
+    @IBOutlet weak var filterControl: UISegmentedControl!
+    @IBOutlet weak var tableView: UITableView!
+    @IBOutlet weak var emptyLabel: UILabel!
+    @IBOutlet weak var addBarButton: UIBarButtonItem!
+
     private let refreshControl = UIRefreshControl()
     private let searchController = UISearchController(searchResultsController: nil)
 
@@ -39,18 +37,6 @@ class TaskListViewController: UIViewController, UITableViewDataSource, UITableVi
         title = L("tasks.title")
         navigationController?.navigationBar.prefersLargeTitles = true
 
-        navigationItem.leftBarButtonItem = UIBarButtonItem(
-            title: L("tasks.demoButton"),
-            style: .plain,
-            target: self,
-            action: #selector(openDemoTapped)
-        )
-        navigationItem.rightBarButtonItem = UIBarButtonItem(
-            barButtonSystemItem: .add,
-            target: self,
-            action: #selector(addTapped)
-        )
-
         searchController.searchResultsUpdater = self
         searchController.obscuresBackgroundDuringPresentation = false
         searchController.searchBar.placeholder = L("tasks.searchPlaceholder")
@@ -59,38 +45,12 @@ class TaskListViewController: UIViewController, UITableViewDataSource, UITableVi
     }
 
     private func setupViews() {
-        view.backgroundColor = .systemGroupedBackground
-
-        filterControl.selectedSegmentIndex = 0
-        filterControl.translatesAutoresizingMaskIntoConstraints = false
-        filterControl.addTarget(self, action: #selector(filterChanged), for: .valueChanged)
-
-        tableView.translatesAutoresizingMaskIntoConstraints = false
-        tableView.dataSource = self
-        tableView.delegate = self
-        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "TaskCell")
+        filterControl.setTitle(L("tasks.filter.pending"), forSegmentAt: 0)
+        filterControl.setTitle(L("tasks.filter.completed"), forSegmentAt: 1)
+        filterControl.setTitle(L("tasks.filter.all"), forSegmentAt: 2)
 
         refreshControl.addTarget(self, action: #selector(refreshPulled), for: .valueChanged)
         tableView.refreshControl = refreshControl
-
-        emptyLabel.font = .preferredFont(forTextStyle: .body)
-        emptyLabel.textColor = .secondaryLabel
-        emptyLabel.textAlignment = .center
-        emptyLabel.numberOfLines = 0
-
-        view.addSubview(filterControl)
-        view.addSubview(tableView)
-
-        NSLayoutConstraint.activate([
-            filterControl.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8),
-            filterControl.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 16),
-            filterControl.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -16),
-
-            tableView.topAnchor.constraint(equalTo: filterControl.bottomAnchor, constant: 8),
-            tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
-        ])
     }
 
     private func loadTasks() {
@@ -130,9 +90,9 @@ class TaskListViewController: UIViewController, UITableViewDataSource, UITableVi
             case .completed: emptyLabel.text = L("tasks.empty.completed")
             case .all: emptyLabel.text = L("tasks.empty.all")
             }
-            tableView.backgroundView = emptyLabel
+            emptyLabel.isHidden = false
         } else {
-            tableView.backgroundView = nil
+            emptyLabel.isHidden = true
         }
 
         tableView.reloadData()
@@ -140,7 +100,7 @@ class TaskListViewController: UIViewController, UITableViewDataSource, UITableVi
 
     // MARK: - Actions
 
-    @objc private func filterChanged() {
+    @IBAction func filterChanged(_ sender: UISegmentedControl) {
         applyFilters()
     }
 
@@ -148,15 +108,8 @@ class TaskListViewController: UIViewController, UITableViewDataSource, UITableVi
         loadTasks()
     }
 
-    @objc private func addTapped() {
+    @IBAction func addTapped(_ sender: Any) {
         openEditor(for: nil)
-    }
-
-    @objc private func openDemoTapped() {
-        let storyboard = UIStoryboard(name: "Main", bundle: nil)
-        let demoVC = storyboard.instantiateViewController(withIdentifier: "CalculatorDemoViewController")
-        let nav = UINavigationController(rootViewController: demoVC)
-        present(nav, animated: true)
     }
 
     private func openEditor(for task: TaskItem?) {

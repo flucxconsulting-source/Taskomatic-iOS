@@ -39,7 +39,6 @@
 "tasks.empty.pending" = "No hay tareas pendientes. Pulsa + para crear una.";
 "tasks.empty.completed" = "Aún no hay tareas completadas.";
 "tasks.empty.all" = "No se encontraron tareas. Pulsa + para crear una.";
-"tasks.demoButton" = "Demo";
 "tasks.badge.daily" = "Diaria";
 "tasks.badge.reminder" = "Recordatorio";
 "tasks.missedFormat" = "%d día(s) perdido(s)";
@@ -77,14 +76,6 @@
 "calc.error.invalidPercentage" = "El porcentaje debe ser un número finito >= 0.";
 "calc.error.invalidMax" = "El límite máximo debe ser finito y >= cantidad base.";
 
-/* Calculator Demo */
-"demo.title" = "Simulador de Días Perdidos";
-"demo.banner" = "DEMO AISLADA — Simula días perdidos sin cambiar el reloj del dispositivo ni los datos reales.";
-"demo.missedDays" = "Días perdidos simulados (n): %d";
-"demo.simulateComplete" = "Simular completado (Reiniciar atrasos)";
-"demo.reset" = "Reiniciar Demo";
-"demo.resultFormat" = "Calculado: %@ (Base: %@, n = %d)";
-
 /* Device Controls */
 "device.title" = "Funciones del iPhone";
 "device.notificationsSection" = "1. Notificaciones (UserNotifications)";
@@ -118,7 +109,6 @@
 "settings.providerLabel" = "Proveedor: %@";
 "settings.uidLabel" = "UID: %@";
 "settings.languageLabel" = "Idioma: EN / ES (sigue el idioma de iOS)";
-"settings.demoButton" = "Abrir demo simulador de atrasos";
 "settings.signOutButton" = "Cerrar sesión";
 "settings.signOutConfirm" = "¿Cerrar sesión en Taskomatic?";
 

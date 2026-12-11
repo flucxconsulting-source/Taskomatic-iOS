@@ -7,6 +7,7 @@
 //  2. UIKit screen brightness slider & restore
 //  3. AVFoundation flashlight switch with explicit Simulator preview fallback
 //  Plus Task Focus session start/end lifecycle cleanup.
+//  UI layout and controls are defined visually in Main.storyboard.
 //
 
 import UIKit
@@ -14,29 +15,33 @@ import UserNotifications
 
 class DeviceControlsViewController: UIViewController {
 
-    private let scrollView = UIScrollView()
-    private let stackView = UIStackView()
+    @IBOutlet weak var scrollView: UIScrollView!
+    @IBOutlet weak var stackView: UIStackView!
 
-    private let notifStatusLabel = UILabel()
-    private let notifTestButton = UIButton(type: .system)
+    @IBOutlet weak var notificationsHeaderLabel: UILabel!
+    @IBOutlet weak var notifStatusLabel: UILabel!
+    @IBOutlet weak var notifTestButton: UIButton!
 
-    private let brightnessLabel = UILabel()
-    private let brightnessSlider = UISlider()
-    private let brightnessRestoreButton = UIButton(type: .system)
-    private let brightnessSimNoticeLabel = UILabel()
+    @IBOutlet weak var brightnessHeaderLabel: UILabel!
+    @IBOutlet weak var brightnessLabel: UILabel!
+    @IBOutlet weak var brightnessSlider: UISlider!
+    @IBOutlet weak var brightnessRestoreButton: UIButton!
+    @IBOutlet weak var brightnessSimNoticeLabel: UILabel!
 
-    private let torchCapabilityLabel = UILabel()
-    private let torchSwitch = UISwitch()
-    private let torchPreviewLabel = UILabel()
+    @IBOutlet weak var torchHeaderLabel: UILabel!
+    @IBOutlet weak var torchCapabilityLabel: UILabel!
+    @IBOutlet weak var torchTitleLabel: UILabel!
+    @IBOutlet weak var torchSwitch: UISwitch!
+    @IBOutlet weak var torchPreviewLabel: UILabel!
 
-    private let sessionStatusLabel = UILabel()
-    private let sessionStartButton = UIButton(type: .system)
-    private let sessionEndButton = UIButton(type: .system)
+    @IBOutlet weak var sessionHeaderLabel: UILabel!
+    @IBOutlet weak var sessionStatusLabel: UILabel!
+    @IBOutlet weak var sessionStartButton: UIButton!
+    @IBOutlet weak var sessionEndButton: UIButton!
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = L("device.title")
-        setupUI()
+        applyLocalization()
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -44,96 +49,32 @@ class DeviceControlsViewController: UIViewController {
         refreshState()
     }
 
-    private func setupUI() {
-        view.backgroundColor = .systemGroupedBackground
+    private func applyLocalization() {
+        title = L("device.title")
 
-        scrollView.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(scrollView)
+        notificationsHeaderLabel.text = L("device.notificationsSection")
+        setButtonTitle(notifTestButton, L("device.testNotificationButton"))
 
-        stackView.axis = .vertical
-        stackView.spacing = 14
-        stackView.translatesAutoresizingMaskIntoConstraints = false
-        scrollView.addSubview(stackView)
-
-        NSLayoutConstraint.activate([
-            scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-
-            stackView.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor, constant: 16),
-            stackView.leadingAnchor.constraint(equalTo: scrollView.frameLayoutGuide.leadingAnchor, constant: 20),
-            stackView.trailingAnchor.constraint(equalTo: scrollView.frameLayoutGuide.trailingAnchor, constant: -20),
-            stackView.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor, constant: -24)
-        ])
-
-        // 1. Notifications
-        addSectionHeader(L("device.notificationsSection"))
-        notifStatusLabel.numberOfLines = 0
-        notifTestButton.configuration = .filled()
-        notifTestButton.setTitle(L("device.testNotificationButton"), for: .normal)
-        notifTestButton.addTarget(self, action: #selector(sendTestNotificationTapped), for: .touchUpInside)
-        stackView.addArrangedSubview(notifStatusLabel)
-        stackView.addArrangedSubview(notifTestButton)
-
-        // 2. Brightness
-        addSectionHeader(L("device.brightnessSection"))
-        brightnessSlider.minimumValue = 0.05
-        brightnessSlider.maximumValue = 1.0
-        brightnessSlider.addTarget(self, action: #selector(brightnessChanged), for: .valueChanged)
-        brightnessRestoreButton.configuration = .tinted()
-        brightnessRestoreButton.setTitle(L("device.brightnessRestore"), for: .normal)
-        brightnessRestoreButton.addTarget(self, action: #selector(restoreBrightnessTapped), for: .touchUpInside)
+        brightnessHeaderLabel.text = L("device.brightnessSection")
+        setButtonTitle(brightnessRestoreButton, L("device.brightnessRestore"))
         brightnessSimNoticeLabel.text = L("device.brightnessSimNotice")
-        brightnessSimNoticeLabel.font = .preferredFont(forTextStyle: .caption1)
-        brightnessSimNoticeLabel.textColor = .secondaryLabel
-        brightnessSimNoticeLabel.numberOfLines = 0
         brightnessSimNoticeLabel.isHidden = !DeviceService.shared.isSimulator
-        stackView.addArrangedSubview(brightnessLabel)
-        stackView.addArrangedSubview(brightnessSlider)
-        stackView.addArrangedSubview(brightnessRestoreButton)
-        stackView.addArrangedSubview(brightnessSimNoticeLabel)
 
-        // 3. Flashlight
-        addSectionHeader(L("device.torchSection"))
-        torchCapabilityLabel.numberOfLines = 0
-        torchCapabilityLabel.font = .preferredFont(forTextStyle: .footnote)
-        torchCapabilityLabel.textColor = .secondaryLabel
-        let torchRow = UIStackView()
-        torchRow.axis = .horizontal
-        torchRow.alignment = .center
-        torchRow.distribution = .equalSpacing
-        let torchTitle = UILabel()
-        torchTitle.text = L("device.torchLabel")
-        torchSwitch.addTarget(self, action: #selector(torchToggled), for: .valueChanged)
-        torchRow.addArrangedSubview(torchTitle)
-        torchRow.addArrangedSubview(torchSwitch)
-        torchPreviewLabel.font = .preferredFont(forTextStyle: .caption1)
-        torchPreviewLabel.textColor = .systemOrange
-        torchPreviewLabel.numberOfLines = 0
-        stackView.addArrangedSubview(torchCapabilityLabel)
-        stackView.addArrangedSubview(torchRow)
-        stackView.addArrangedSubview(torchPreviewLabel)
+        torchHeaderLabel.text = L("device.torchSection")
+        torchTitleLabel.text = L("device.torchLabel")
 
-        // 4. Focus Session
-        addSectionHeader(L("device.sessionSection"))
-        sessionStatusLabel.numberOfLines = 0
-        sessionStartButton.configuration = .tinted()
-        sessionStartButton.setTitle(L("device.sessionStart"), for: .normal)
-        sessionStartButton.addTarget(self, action: #selector(startSessionTapped), for: .touchUpInside)
-        sessionEndButton.configuration = .bordered()
-        sessionEndButton.setTitle(L("device.sessionEnd"), for: .normal)
-        sessionEndButton.addTarget(self, action: #selector(endSessionTapped), for: .touchUpInside)
-        stackView.addArrangedSubview(sessionStatusLabel)
-        stackView.addArrangedSubview(sessionStartButton)
-        stackView.addArrangedSubview(sessionEndButton)
+        sessionHeaderLabel.text = L("device.sessionSection")
+        setButtonTitle(sessionStartButton, L("device.sessionStart"))
+        setButtonTitle(sessionEndButton, L("device.sessionEnd"))
     }
 
-    private func addSectionHeader(_ text: String) {
-        let label = UILabel()
-        label.text = text
-        label.font = .preferredFont(forTextStyle: .headline)
-        stackView.addArrangedSubview(label)
+    private func setButtonTitle(_ button: UIButton, _ title: String) {
+        if var config = button.configuration {
+            config.title = title
+            button.configuration = config
+        } else {
+            button.setTitle(title, for: .normal)
+        }
     }
 
     private func refreshState() {
@@ -182,7 +123,7 @@ class DeviceControlsViewController: UIViewController {
         sessionEndButton.isEnabled = active
     }
 
-    @objc private func sendTestNotificationTapped() {
+    @IBAction func sendTestNotificationTapped(_ sender: UIButton) {
         Task {
             do {
                 try await DeviceService.shared.scheduleTestNotification()
@@ -195,30 +136,30 @@ class DeviceControlsViewController: UIViewController {
         }
     }
 
-    @objc private func brightnessChanged() {
+    @IBAction func brightnessChanged(_ sender: UISlider) {
         DeviceService.shared.setBrightness(CGFloat(brightnessSlider.value))
         updateBrightnessUI()
     }
 
-    @objc private func restoreBrightnessTapped() {
+    @IBAction func restoreBrightnessTapped(_ sender: UIButton) {
         _ = DeviceService.shared.restoreBrightness()
         DeviceService.shared.captureOriginalBrightnessIfNeeded()
         updateBrightnessUI()
     }
 
-    @objc private func torchToggled() {
+    @IBAction func torchToggled(_ sender: UISwitch) {
         let result = DeviceService.shared.setTorch(on: torchSwitch.isOn)
         torchSwitch.isOn = result.isOn
         torchPreviewLabel.text = result.statusMessage
         torchPreviewLabel.isHidden = !result.isSimulatedPreview
     }
 
-    @objc private func startSessionTapped() {
+    @IBAction func startSessionTapped(_ sender: UIButton) {
         DeviceService.shared.startFocusSession()
         updateSessionUI()
     }
 
-    @objc private func endSessionTapped() {
+    @IBAction func endSessionTapped(_ sender: UIButton) {
         DeviceService.shared.endFocusSessionAndRestore()
         refreshState()
     }

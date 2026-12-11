@@ -4,6 +4,7 @@
 //
 //  Create or edit a Taskomatic task including title, description, scheduled date,
 //  daily recurrence, optional reminder, and cumulative/percentage calculation settings.
+//  UI layout and controls are defined visually in Main.storyboard.
 //
 
 import UIKit
@@ -13,135 +14,63 @@ class TaskEditViewController: UIViewController {
     var existingTask: TaskItem?
     var onSaved: ((TaskItem) -> Void)?
 
-    private let scrollView = UIScrollView()
-    private let stackView = UIStackView()
+    @IBOutlet weak var scrollView: UIScrollView!
+    @IBOutlet weak var stackView: UIStackView!
 
-    private let titleField = UITextField()
-    private let descriptionField = UITextField()
-    private let datePicker = UIDatePicker()
-    private let dailySwitch = UISwitch()
-    private let reminderSwitch = UISwitch()
-    private let modeSegment = UISegmentedControl(items: TaskCalculationMode.allCases.map { $0.localizedTitle })
-    private let baseField = UITextField()
-    private let unitField = UITextField()
-    private let percentageField = UITextField()
-    private let maxField = UITextField()
-    private let previewLabel = UILabel()
+    @IBOutlet weak var titleHeaderLabel: UILabel!
+    @IBOutlet weak var titleField: UITextField!
+    @IBOutlet weak var descriptionHeaderLabel: UILabel!
+    @IBOutlet weak var descriptionField: UITextField!
+    @IBOutlet weak var dateLabel: UILabel!
+    @IBOutlet weak var datePicker: UIDatePicker!
+    @IBOutlet weak var dailyLabel: UILabel!
+    @IBOutlet weak var dailySwitch: UISwitch!
+    @IBOutlet weak var reminderLabel: UILabel!
+    @IBOutlet weak var reminderSwitch: UISwitch!
+    @IBOutlet weak var modeHeaderLabel: UILabel!
+    @IBOutlet weak var modeSegment: UISegmentedControl!
+    @IBOutlet weak var baseHeaderLabel: UILabel!
+    @IBOutlet weak var baseField: UITextField!
+    @IBOutlet weak var unitHeaderLabel: UILabel!
+    @IBOutlet weak var unitField: UITextField!
+    @IBOutlet weak var percentageHeaderLabel: UILabel!
+    @IBOutlet weak var percentageField: UITextField!
+    @IBOutlet weak var maxHeaderLabel: UILabel!
+    @IBOutlet weak var maxField: UITextField!
+    @IBOutlet weak var previewHeaderLabel: UILabel!
+    @IBOutlet weak var previewLabel: UILabel!
+
+    @IBOutlet weak var cancelBarButton: UIBarButtonItem!
+    @IBOutlet weak var saveBarButton: UIBarButtonItem!
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        setupNavigation()
-        setupForm()
+        applyLocalization()
         populateExistingTask()
         updatePreview()
     }
 
-    private func setupNavigation() {
+    private func applyLocalization() {
         title = existingTask == nil ? L("form.newTitle") : L("form.editTitle")
-        navigationItem.leftBarButtonItem = UIBarButtonItem(
-            barButtonSystemItem: .cancel,
-            target: self,
-            action: #selector(cancelTapped)
-        )
-        navigationItem.rightBarButtonItem = UIBarButtonItem(
-            barButtonSystemItem: .save,
-            target: self,
-            action: #selector(saveTapped)
-        )
-    }
 
-    private func setupForm() {
-        view.backgroundColor = .systemBackground
-
-        scrollView.translatesAutoresizingMaskIntoConstraints = false
-        scrollView.keyboardDismissMode = .interactive
-        view.addSubview(scrollView)
-
-        stackView.axis = .vertical
-        stackView.spacing = 12
-        stackView.translatesAutoresizingMaskIntoConstraints = false
-        scrollView.addSubview(stackView)
-
-        NSLayoutConstraint.activate([
-            scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-
-            stackView.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor, constant: 16),
-            stackView.leadingAnchor.constraint(equalTo: scrollView.frameLayoutGuide.leadingAnchor, constant: 20),
-            stackView.trailingAnchor.constraint(equalTo: scrollView.frameLayoutGuide.trailingAnchor, constant: -20),
-            stackView.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor, constant: -24)
-        ])
-
-        titleField.borderStyle = .roundedRect
+        titleHeaderLabel.text = L("form.titleLabel")
         titleField.placeholder = L("form.titlePlaceholder")
-        descriptionField.borderStyle = .roundedRect
+        descriptionHeaderLabel.text = L("form.descriptionLabel")
         descriptionField.placeholder = L("form.descriptionPlaceholder")
+        dateLabel.text = L("form.dateLabel")
+        dailyLabel.text = L("form.dailySwitch")
+        reminderLabel.text = L("form.reminderSwitch")
+        modeHeaderLabel.text = L("form.modeLabel")
 
-        datePicker.datePickerMode = .dateAndTime
-        datePicker.preferredDatePickerStyle = .compact
-        datePicker.addTarget(self, action: #selector(inputsChanged), for: .valueChanged)
+        for (index, mode) in TaskCalculationMode.allCases.enumerated() where index < modeSegment.numberOfSegments {
+            modeSegment.setTitle(mode.localizedTitle, forSegmentAt: index)
+        }
 
-        modeSegment.selectedSegmentIndex = 0
-        modeSegment.addTarget(self, action: #selector(inputsChanged), for: .valueChanged)
-
-        baseField.borderStyle = .roundedRect
-        baseField.keyboardType = .decimalPad
-        baseField.text = "1"
-        baseField.addTarget(self, action: #selector(inputsChanged), for: .editingChanged)
-
-        unitField.borderStyle = .roundedRect
-        unitField.placeholder = "€, min"
-        unitField.addTarget(self, action: #selector(inputsChanged), for: .editingChanged)
-
-        percentageField.borderStyle = .roundedRect
-        percentageField.keyboardType = .decimalPad
-        percentageField.text = "50"
-        percentageField.addTarget(self, action: #selector(inputsChanged), for: .editingChanged)
-
-        maxField.borderStyle = .roundedRect
-        maxField.keyboardType = .decimalPad
-        maxField.placeholder = "Optional"
-        maxField.addTarget(self, action: #selector(inputsChanged), for: .editingChanged)
-
-        previewLabel.font = .preferredFont(forTextStyle: .headline)
-        previewLabel.textColor = .systemBlue
-        previewLabel.numberOfLines = 0
-
-        addLabeledRow(L("form.titleLabel"), control: titleField)
-        addLabeledRow(L("form.descriptionLabel"), control: descriptionField)
-        addSwitchRow(L("form.dateLabel"), control: datePicker)
-        addSwitchRow(L("form.dailySwitch"), control: dailySwitch)
-        addSwitchRow(L("form.reminderSwitch"), control: reminderSwitch)
-        addLabeledRow(L("form.modeLabel"), control: modeSegment)
-        addLabeledRow(L("form.baseLabel"), control: baseField)
-        addLabeledRow(L("form.unitLabel"), control: unitField)
-        addLabeledRow(L("form.percentageLabel"), control: percentageField)
-        addLabeledRow(L("form.maxLabel"), control: maxField)
-        addLabeledRow(L("form.previewLabel"), control: previewLabel)
-    }
-
-    private func addLabeledRow(_ labelText: String, control: UIView) {
-        let label = UILabel()
-        label.text = labelText
-        label.font = .preferredFont(forTextStyle: .caption1)
-        label.textColor = .secondaryLabel
-        stackView.addArrangedSubview(label)
-        stackView.addArrangedSubview(control)
-    }
-
-    private func addSwitchRow(_ labelText: String, control: UIView) {
-        let row = UIStackView()
-        row.axis = .horizontal
-        row.alignment = .center
-        row.distribution = .equalSpacing
-        let label = UILabel()
-        label.text = labelText
-        label.font = .preferredFont(forTextStyle: .body)
-        row.addArrangedSubview(label)
-        row.addArrangedSubview(control)
-        stackView.addArrangedSubview(row)
+        baseHeaderLabel.text = L("form.baseLabel")
+        unitHeaderLabel.text = L("form.unitLabel")
+        percentageHeaderLabel.text = L("form.percentageLabel")
+        maxHeaderLabel.text = L("form.maxLabel")
+        previewHeaderLabel.text = L("form.previewLabel")
     }
 
     private func populateExistingTask() {
@@ -160,7 +89,7 @@ class TaskEditViewController: UIViewController {
         }
     }
 
-    @objc private func inputsChanged() {
+    @IBAction func inputsChanged(_ sender: Any) {
         updatePreview()
     }
 
@@ -202,11 +131,11 @@ class TaskEditViewController: UIViewController {
         }
     }
 
-    @objc private func cancelTapped() {
+    @IBAction func cancelTapped(_ sender: Any) {
         dismiss(animated: true)
     }
 
-    @objc private func saveTapped() {
+    @IBAction func saveTapped(_ sender: Any) {
         let titleText = (titleField.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         guard !titleText.isEmpty else {
             showError(L("form.validation.titleRequired"))
@@ -250,7 +179,7 @@ class TaskEditViewController: UIViewController {
         task.maxQuantity = maxCap
         task.updatedAt = now
 
-        navigationItem.rightBarButtonItem?.isEnabled = false
+        saveBarButton.isEnabled = false
         Task {
             do {
                 let saved: TaskItem
@@ -263,7 +192,7 @@ class TaskEditViewController: UIViewController {
                 onSaved?(saved)
                 dismiss(animated: true)
             } catch {
-                navigationItem.rightBarButtonItem?.isEnabled = true
+                saveBarButton.isEnabled = true
                 showError(error.localizedDescription)
             }
         }

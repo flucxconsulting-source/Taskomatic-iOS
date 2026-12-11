@@ -39,7 +39,6 @@
 "tasks.empty.pending" = "No pending tasks. Tap + to create one.";
 "tasks.empty.completed" = "No completed tasks yet.";
 "tasks.empty.all" = "No tasks found. Tap + to create one.";
-"tasks.demoButton" = "Demo";
 "tasks.badge.daily" = "Daily";
 "tasks.badge.reminder" = "Reminder";
 "tasks.missedFormat" = "%d missed day(s)";
@@ -77,14 +76,6 @@
 "calc.error.invalidPercentage" = "Percentage rate must be a finite number >= 0.";
 "calc.error.invalidMax" = "Optional max cap must be finite and >= base quantity.";
 
-/* Calculator Demo */
-"demo.title" = "Missed-Day Simulator";
-"demo.banner" = "ISOLATED DEMO — Simulates missed days without changing device clock or real task data.";
-"demo.missedDays" = "Simulated Missed Days (n): %d";
-"demo.simulateComplete" = "Simulate Complete (Reset Misses)";
-"demo.reset" = "Reset Demo";
-"demo.resultFormat" = "Calculated: %@ (Base: %@, n = %d)";
-
 /* Device Controls */
 "device.title" = "iPhone Functions";
 "device.notificationsSection" = "1. UserNotifications";
@@ -118,7 +109,6 @@
 "settings.providerLabel" = "Provider: %@";
 "settings.uidLabel" = "UID: %@";
 "settings.languageLabel" = "Localization: EN / ES (follows iOS Language)";
-"settings.demoButton" = "Open Missed-Day Simulator Demo";
 "settings.signOutButton" = "Sign Out";
 "settings.signOutConfirm" = "Sign out of Taskomatic?";
 

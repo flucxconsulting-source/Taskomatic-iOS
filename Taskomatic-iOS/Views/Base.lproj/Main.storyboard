@@ -15,9 +15,129 @@
                     <view key="view" contentMode="scaleToFill" id="tmk-login-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" keyboardDismissMode="interactive" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-login-scroll">
+                                <rect key="frame" x="0.0" y="59" width="393" height="793"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-login-stack">
+                                        <rect key="frame" x="24" y="28" width="345" height="532"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Taskomatic" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-login-title">
+                                                <rect key="frame" x="0.0" y="0.0" width="345" height="40.666666666666664"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleTitle0"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Organize daily &amp; cumulative tasks" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-login-subtitle">
+                                                <rect key="frame" x="0.0" y="54.666666666666671" width="345" height="18"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Firebase configuration warning" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-login-warning">
+                                                <rect key="frame" x="0.0" y="86.666666666666671" width="345" height="15.666666666666671"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                                <color key="textColor" systemColor="systemOrangeColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-login-mode">
+                                                <rect key="frame" x="0.0" y="116.33333333333334" width="345" height="32"/>
+                                                <segments>
+                                                    <segment title="Sign In"/>
+                                                    <segment title="Register"/>
+                                                </segments>
+                                                <connections>
+                                                    <action selector="modeChanged:" destination="tmk-login-vc" eventType="valueChanged" id="tmk-login-act-mode"/>
+                                                </connections>
+                                            </segmentedControl>
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Email address" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-login-email">
+                                                <rect key="frame" x="0.0" y="161.33333333333334" width="345" height="44"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="44" id="tmk-login-c-email-h"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits" autocorrectionType="no" keyboardType="emailAddress" textContentType="email"/>
+                                            </textField>
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Password (min 6 chars)" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-login-password">
+                                                <rect key="frame" x="0.0" y="219.33333333333334" width="345" height="44"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="44" id="tmk-login-c-pass-h"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits" secureTextEntry="YES" textContentType="password"/>
+                                            </textField>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-login-primary">
+                                                <rect key="frame" x="0.0" y="277.33333333333331" width="345" height="50"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="filled" title="Sign In" cornerStyle="medium" buttonSize="large"/>
+                                                <connections>
+                                                    <action selector="primaryTapped:" destination="tmk-login-vc" eventType="touchUpInside" id="tmk-login-act-primary"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-login-forgot">
+                                                <rect key="frame" x="0.0" y="341.33333333333331" width="345" height="30"/>
+                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                <state key="normal" title="Forgot Password?"/>
+                                                <connections>
+                                                    <action selector="forgotTapped:" destination="tmk-login-vc" eventType="touchUpInside" id="tmk-login-act-forgot"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-login-google">
+                                                <rect key="frame" x="0.0" y="385.33333333333331" width="345" height="50"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="tinted" image="g.circle.fill" catalog="system" title="Continue with Google" imagePadding="8" cornerStyle="medium" buttonSize="large"/>
+                                                <connections>
+                                                    <action selector="googleTapped:" destination="tmk-login-vc" eventType="touchUpInside" id="tmk-login-act-google"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-login-ms">
+                                                <rect key="frame" x="0.0" y="449.33333333333331" width="345" height="50"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="tinted" image="square.grid.2x2.fill" catalog="system" title="Continue with Microsoft" imagePadding="8" cornerStyle="medium" buttonSize="large"/>
+                                                <connections>
+                                                    <action selector="microsoftTapped:" destination="tmk-login-vc" eventType="touchUpInside" id="tmk-login-act-ms"/>
+                                                </connections>
+                                            </button>
+                                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-login-spinner">
+                                                <rect key="frame" x="0.0" y="513.33333333333337" width="345" height="20"/>
+                                            </activityIndicatorView>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="tmk-login-stack" firstAttribute="top" secondItem="tmk-login-clg" secondAttribute="top" constant="28" id="tmk-login-c-top"/>
+                                    <constraint firstItem="tmk-login-stack" firstAttribute="bottom" secondItem="tmk-login-clg" secondAttribute="bottom" constant="-24" id="tmk-login-c-bot"/>
+                                    <constraint firstItem="tmk-login-stack" firstAttribute="leading" secondItem="tmk-login-flg" secondAttribute="leading" constant="24" id="tmk-login-c-lead"/>
+                                    <constraint firstItem="tmk-login-stack" firstAttribute="trailing" secondItem="tmk-login-flg" secondAttribute="trailing" constant="-24" id="tmk-login-c-trail"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="tmk-login-clg"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="tmk-login-flg"/>
+                            </scrollView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="tmk-login-safe"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="tmk-login-scroll" firstAttribute="top" secondItem="tmk-login-safe" secondAttribute="top" id="tmk-login-c-sc-top"/>
+                            <constraint firstItem="tmk-login-scroll" firstAttribute="leading" secondItem="tmk-login-view" secondAttribute="leading" id="tmk-login-c-sc-lead"/>
+                            <constraint firstItem="tmk-login-scroll" firstAttribute="trailing" secondItem="tmk-login-view" secondAttribute="trailing" id="tmk-login-c-sc-trail"/>
+                            <constraint firstItem="tmk-login-scroll" firstAttribute="bottom" secondItem="tmk-login-view" secondAttribute="bottom" id="tmk-login-c-sc-bot"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="configWarningLabel" destination="tmk-login-warning" id="tmk-login-out-warn"/>
+                        <outlet property="emailField" destination="tmk-login-email" id="tmk-login-out-email"/>
+                        <outlet property="forgotButton" destination="tmk-login-forgot" id="tmk-login-out-forgot"/>
+                        <outlet property="googleButton" destination="tmk-login-google" id="tmk-login-out-google"/>
+                        <outlet property="microsoftButton" destination="tmk-login-ms" id="tmk-login-out-ms"/>
+                        <outlet property="modeSegment" destination="tmk-login-mode" id="tmk-login-out-mode"/>
+                        <outlet property="passwordField" destination="tmk-login-password" id="tmk-login-out-pass"/>
+                        <outlet property="primaryButton" destination="tmk-login-primary" id="tmk-login-out-primary"/>
+                        <outlet property="scrollView" destination="tmk-login-scroll" id="tmk-login-out-scroll"/>
+                        <outlet property="spinner" destination="tmk-login-spinner" id="tmk-login-out-spin"/>
+                        <outlet property="stackView" destination="tmk-login-stack" id="tmk-login-out-stack"/>
+                        <outlet property="subtitleLabel" destination="tmk-login-subtitle" id="tmk-login-out-sub"/>
+                        <outlet property="titleLabel" destination="tmk-login-title" id="tmk-login-out-title"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="tmk-login-resp" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
@@ -48,8 +168,8 @@
             <objects>
                 <navigationController id="tmk-tasks-nav" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Tasks" image="checklist" catalog="system" id="tmk-tasks-tab"/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="tmk-tasks-bar">
-                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="tmk-tasks-bar">
+                        <rect key="frame" x="0.0" y="59" width="393" height="96"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <connections>
@@ -68,10 +188,87 @@
                     <view key="view" contentMode="scaleToFill" id="tmk-tasks-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-tasks-filter">
+                                <rect key="frame" x="16" y="111" width="361" height="32"/>
+                                <segments>
+                                    <segment title="Pending"/>
+                                    <segment title="Completed"/>
+                                    <segment title="All"/>
+                                </segments>
+                                <connections>
+                                    <action selector="filterChanged:" destination="tmk-tasks-vc" eventType="valueChanged" id="tmk-tasks-act-filter"/>
+                                </connections>
+                            </segmentedControl>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="insetGrouped" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-tasks-table">
+                                <rect key="frame" x="0.0" y="150" width="393" height="702"/>
+                                <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="detailDisclosureButton" indentationWidth="10" reuseIdentifier="TaskCell" textLabel="tmk-tasks-cell-t" detailTextLabel="tmk-tasks-cell-d" style="IBUITableViewCellStyleSubtitle" id="tmk-tasks-cell">
+                                        <rect key="frame" x="20" y="55.333332061767578" width="353" height="43.666667938232422"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="tmk-tasks-cell" id="tmk-tasks-cell-cv">
+                                            <rect key="frame" x="0.0" y="0.0" width="294.66666666666669" height="43.666667938232422"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Task Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="tmk-tasks-cell-t">
+                                                    <rect key="frame" x="20" y="6.0000000000000009" width="52" height="14.333333333333334"/>
+                                                    <autoresizingMask key="autoresizingMask"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="0.0"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Subtitle" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="tmk-tasks-cell-d">
+                                                    <rect key="frame" x="20" y="22.333333333333336" width="43.666666666666664" height="14.333333333333334"/>
+                                                    <autoresizingMask key="autoresizingMask"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="0.0"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="tmk-tasks-vc" id="tmk-tasks-out-ds"/>
+                                    <outlet property="delegate" destination="tmk-tasks-vc" id="tmk-tasks-out-del"/>
+                                </connections>
+                            </tableView>
+                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No pending tasks. Tap + to create one." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-tasks-empty">
+                                <rect key="frame" x="32" y="454.66666666666669" width="329" height="20.333333333333314"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="tmk-tasks-safe"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="tmk-tasks-filter" firstAttribute="top" secondItem="tmk-tasks-safe" secondAttribute="top" constant="8" id="tmk-tasks-c-f-top"/>
+                            <constraint firstItem="tmk-tasks-filter" firstAttribute="leading" secondItem="tmk-tasks-view" secondAttribute="leading" constant="16" id="tmk-tasks-c-f-lead"/>
+                            <constraint firstItem="tmk-tasks-view" firstAttribute="trailing" secondItem="tmk-tasks-filter" secondAttribute="trailing" constant="16" id="tmk-tasks-c-f-trail"/>
+                            <constraint firstItem="tmk-tasks-table" firstAttribute="top" secondItem="tmk-tasks-filter" secondAttribute="bottom" constant="8" id="tmk-tasks-c-t-top"/>
+                            <constraint firstItem="tmk-tasks-table" firstAttribute="leading" secondItem="tmk-tasks-view" secondAttribute="leading" id="tmk-tasks-c-t-lead"/>
+                            <constraint firstItem="tmk-tasks-table" firstAttribute="trailing" secondItem="tmk-tasks-view" secondAttribute="trailing" id="tmk-tasks-c-t-trail"/>
+                            <constraint firstItem="tmk-tasks-table" firstAttribute="bottom" secondItem="tmk-tasks-view" secondAttribute="bottom" id="tmk-tasks-c-t-bot"/>
+                            <constraint firstItem="tmk-tasks-empty" firstAttribute="centerY" secondItem="tmk-tasks-table" secondAttribute="centerY" id="tmk-tasks-c-e-cy"/>
+                            <constraint firstItem="tmk-tasks-empty" firstAttribute="leading" secondItem="tmk-tasks-view" secondAttribute="leading" constant="32" id="tmk-tasks-c-e-lead"/>
+                            <constraint firstItem="tmk-tasks-view" firstAttribute="trailing" secondItem="tmk-tasks-empty" secondAttribute="trailing" constant="32" id="tmk-tasks-c-e-trail"/>
+                        </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="Tasks" id="tmk-tasks-navitem"/>
+                    <navigationItem key="navigationItem" title="My Tasks" id="tmk-tasks-navitem">
+                        <barButtonItem key="rightBarButtonItem" systemItem="add" id="tmk-tasks-add-btn">
+                            <connections>
+                                <action selector="addTapped:" destination="tmk-tasks-vc" id="tmk-tasks-act-add"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="addBarButton" destination="tmk-tasks-add-btn" id="tmk-tasks-out-add"/>
+                        <outlet property="emptyLabel" destination="tmk-tasks-empty" id="tmk-tasks-out-empty"/>
+                        <outlet property="filterControl" destination="tmk-tasks-filter" id="tmk-tasks-out-filter"/>
+                        <outlet property="tableView" destination="tmk-tasks-table" id="tmk-tasks-out-table"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="tmk-tasks-resp" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
@@ -85,9 +282,227 @@
                     <view key="view" contentMode="scaleToFill" id="tmk-edit-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" keyboardDismissMode="interactive" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-scroll">
+                                <rect key="frame" x="0.0" y="59" width="393" height="793"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-stack">
+                                        <rect key="frame" x="20" y="16" width="353" height="680"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-lbl-title">
+                                                <rect key="frame" x="0.0" y="0.0" width="353" height="14.333333333333334"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="e.g. Read 30 min or Save €1" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-tf-title">
+                                                <rect key="frame" x="0.0" y="26.333333333333329" width="353" height="34"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits"/>
+                                            </textField>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Description" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-lbl-desc">
+                                                <rect key="frame" x="0.0" y="72.333333333333343" width="353" height="14.333333333333329"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Optional notes" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-tf-desc">
+                                                <rect key="frame" x="0.0" y="98.666666666666657" width="353" height="34"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits"/>
+                                            </textField>
+                                            <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-row-date">
+                                                <rect key="frame" x="0.0" y="144.66666666666666" width="353" height="34.333333333333343"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Scheduled Date &amp; Time" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-lbl-date">
+                                                        <rect key="frame" x="0.0" y="7" width="160" height="20.333333333333332"/>
+                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <datePicker contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" datePickerMode="dateAndTime" style="compact" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-dp-date">
+                                                        <rect key="frame" x="180" y="0.0" width="173" height="34.333333333333336"/>
+                                                        <connections>
+                                                            <action selector="inputsChanged:" destination="tmk-edit-vc" eventType="valueChanged" id="tmk-edit-act-dp"/>
+                                                        </connections>
+                                                    </datePicker>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-row-daily">
+                                                <rect key="frame" x="0.0" y="191" width="353" height="31"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Daily Recurrence" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-lbl-daily">
+                                                        <rect key="frame" x="0.0" y="5.3333333333333428" width="128" height="20.333333333333332"/>
+                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-sw-daily">
+                                                        <rect key="frame" x="304" y="0.0" width="51" height="31"/>
+                                                    </switch>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-row-rem">
+                                                <rect key="frame" x="0.0" y="234" width="353" height="31"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Local Reminder" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-lbl-rem">
+                                                        <rect key="frame" x="0.0" y="5.3333333333333428" width="118" height="20.333333333333332"/>
+                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-sw-rem">
+                                                        <rect key="frame" x="304" y="0.0" width="51" height="31"/>
+                                                    </switch>
+                                                </subviews>
+                                            </stackView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Calculation Mode" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-lbl-mode">
+                                                <rect key="frame" x="0.0" y="277" width="353" height="14.333333333333314"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-seg-mode">
+                                                <rect key="frame" x="0.0" y="303.33333333333331" width="353" height="32"/>
+                                                <segments>
+                                                    <segment title="Normal"/>
+                                                    <segment title="Cumulative"/>
+                                                    <segment title="Percentage"/>
+                                                </segments>
+                                                <connections>
+                                                    <action selector="inputsChanged:" destination="tmk-edit-vc" eventType="valueChanged" id="tmk-edit-act-seg"/>
+                                                </connections>
+                                            </segmentedControl>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Base Quantity (B)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-lbl-base">
+                                                <rect key="frame" x="0.0" y="346.33333333333331" width="353" height="14.333333333333314"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="1" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-tf-base">
+                                                <rect key="frame" x="0.0" y="372.66666666666669" width="353" height="34"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits" keyboardType="decimalPad"/>
+                                                <connections>
+                                                    <action selector="inputsChanged:" destination="tmk-edit-vc" eventType="editingChanged" id="tmk-edit-act-base"/>
+                                                </connections>
+                                            </textField>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Unit (e.g. €, min)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-lbl-unit">
+                                                <rect key="frame" x="0.0" y="418.66666666666669" width="353" height="14.333333333333314"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="€, min" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-tf-unit">
+                                                <rect key="frame" x="0.0" y="445" width="353" height="34"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits"/>
+                                                <connections>
+                                                    <action selector="inputsChanged:" destination="tmk-edit-vc" eventType="editingChanged" id="tmk-edit-act-unit"/>
+                                                </connections>
+                                            </textField>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Daily Increase % (e.g. 50 for 50%)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-lbl-pct">
+                                                <rect key="frame" x="0.0" y="491" width="353" height="14.333333333333314"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" text="50" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-tf-pct">
+                                                <rect key="frame" x="0.0" y="517.33333333333337" width="353" height="34"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits" keyboardType="decimalPad"/>
+                                                <connections>
+                                                    <action selector="inputsChanged:" destination="tmk-edit-vc" eventType="editingChanged" id="tmk-edit-act-pct"/>
+                                                </connections>
+                                            </textField>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Optional Max Cap (&gt;= B)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-lbl-max">
+                                                <rect key="frame" x="0.0" y="563.33333333333337" width="353" height="14.333333333333371"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Optional" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-tf-max">
+                                                <rect key="frame" x="0.0" y="589.66666666666663" width="353" height="34"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits" keyboardType="decimalPad"/>
+                                                <connections>
+                                                    <action selector="inputsChanged:" destination="tmk-edit-vc" eventType="editingChanged" id="tmk-edit-act-max"/>
+                                                </connections>
+                                            </textField>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Current Calculated Target" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-lbl-prevhdr">
+                                                <rect key="frame" x="0.0" y="635.66666666666663" width="353" height="14.333333333333371"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1 (n = 0)" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-edit-lbl-prev">
+                                                <rect key="frame" x="0.0" y="662" width="353" height="20.333333333333371"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                <color key="textColor" systemColor="systemBlueColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="tmk-edit-stack" firstAttribute="top" secondItem="tmk-edit-clg" secondAttribute="top" constant="16" id="tmk-edit-c-top"/>
+                                    <constraint firstItem="tmk-edit-stack" firstAttribute="bottom" secondItem="tmk-edit-clg" secondAttribute="bottom" constant="-24" id="tmk-edit-c-bot"/>
+                                    <constraint firstItem="tmk-edit-stack" firstAttribute="leading" secondItem="tmk-edit-flg" secondAttribute="leading" constant="20" id="tmk-edit-c-lead"/>
+                                    <constraint firstItem="tmk-edit-stack" firstAttribute="trailing" secondItem="tmk-edit-flg" secondAttribute="trailing" constant="-20" id="tmk-edit-c-trail"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="tmk-edit-clg"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="tmk-edit-flg"/>
+                            </scrollView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="tmk-edit-safe"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="tmk-edit-scroll" firstAttribute="top" secondItem="tmk-edit-safe" secondAttribute="top" id="tmk-edit-c-sc-top"/>
+                            <constraint firstItem="tmk-edit-scroll" firstAttribute="leading" secondItem="tmk-edit-view" secondAttribute="leading" id="tmk-edit-c-sc-lead"/>
+                            <constraint firstItem="tmk-edit-scroll" firstAttribute="trailing" secondItem="tmk-edit-view" secondAttribute="trailing" id="tmk-edit-c-sc-trail"/>
+                            <constraint firstItem="tmk-edit-scroll" firstAttribute="bottom" secondItem="tmk-edit-view" secondAttribute="bottom" id="tmk-edit-c-sc-bot"/>
+                        </constraints>
                     </view>
+                    <navigationItem key="navigationItem" title="New Task" id="tmk-edit-navitem">
+                        <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="tmk-edit-btn-cancel">
+                            <connections>
+                                <action selector="cancelTapped:" destination="tmk-edit-vc" id="tmk-edit-act-cancel"/>
+                            </connections>
+                        </barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" systemItem="save" id="tmk-edit-btn-save">
+                            <connections>
+                                <action selector="saveTapped:" destination="tmk-edit-vc" id="tmk-edit-act-save"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="baseField" destination="tmk-edit-tf-base" id="tmk-edit-out-base"/>
+                        <outlet property="baseHeaderLabel" destination="tmk-edit-lbl-base" id="tmk-edit-out-basehdr"/>
+                        <outlet property="cancelBarButton" destination="tmk-edit-btn-cancel" id="tmk-edit-out-cancel"/>
+                        <outlet property="dailyLabel" destination="tmk-edit-lbl-daily" id="tmk-edit-out-dailylbl"/>
+                        <outlet property="dailySwitch" destination="tmk-edit-sw-daily" id="tmk-edit-out-dailysw"/>
+                        <outlet property="dateLabel" destination="tmk-edit-lbl-date" id="tmk-edit-out-datelbl"/>
+                        <outlet property="datePicker" destination="tmk-edit-dp-date" id="tmk-edit-out-dp"/>
+                        <outlet property="descriptionField" destination="tmk-edit-tf-desc" id="tmk-edit-out-desc"/>
+                        <outlet property="descriptionHeaderLabel" destination="tmk-edit-lbl-desc" id="tmk-edit-out-deschdr"/>
+                        <outlet property="maxField" destination="tmk-edit-tf-max" id="tmk-edit-out-max"/>
+                        <outlet property="maxHeaderLabel" destination="tmk-edit-lbl-max" id="tmk-edit-out-maxhdr"/>
+                        <outlet property="modeHeaderLabel" destination="tmk-edit-lbl-mode" id="tmk-edit-out-modehdr"/>
+                        <outlet property="modeSegment" destination="tmk-edit-seg-mode" id="tmk-edit-out-mode"/>
+                        <outlet property="percentageField" destination="tmk-edit-tf-pct" id="tmk-edit-out-pct"/>
+                        <outlet property="percentageHeaderLabel" destination="tmk-edit-lbl-pct" id="tmk-edit-out-pcthdr"/>
+                        <outlet property="previewHeaderLabel" destination="tmk-edit-lbl-prevhdr" id="tmk-edit-out-prevhdr"/>
+                        <outlet property="previewLabel" destination="tmk-edit-lbl-prev" id="tmk-edit-out-prev"/>
+                        <outlet property="reminderLabel" destination="tmk-edit-lbl-rem" id="tmk-edit-out-remlbl"/>
+                        <outlet property="reminderSwitch" destination="tmk-edit-sw-rem" id="tmk-edit-out-remsw"/>
+                        <outlet property="saveBarButton" destination="tmk-edit-btn-save" id="tmk-edit-out-save"/>
+                        <outlet property="scrollView" destination="tmk-edit-scroll" id="tmk-edit-out-scroll"/>
+                        <outlet property="stackView" destination="tmk-edit-stack" id="tmk-edit-out-stack"/>
+                        <outlet property="titleField" destination="tmk-edit-tf-title" id="tmk-edit-out-title"/>
+                        <outlet property="titleHeaderLabel" destination="tmk-edit-lbl-title" id="tmk-edit-out-titlehdr"/>
+                        <outlet property="unitField" destination="tmk-edit-tf-unit" id="tmk-edit-out-unit"/>
+                        <outlet property="unitHeaderLabel" destination="tmk-edit-lbl-unit" id="tmk-edit-out-unithdr"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="tmk-edit-resp" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
@@ -119,10 +534,172 @@
                     <view key="view" contentMode="scaleToFill" id="tmk-device-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-device-scroll">
+                                <rect key="frame" x="0.0" y="103" width="393" height="749"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-device-stack">
+                                        <rect key="frame" x="20" y="16" width="353" height="600"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1. UserNotifications" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-dev-lbl-notif-hdr">
+                                                <rect key="frame" x="0.0" y="0.0" width="353" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Notification permission: Not requested" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-dev-lbl-notif-status">
+                                                <rect key="frame" x="0.0" y="34.333333333333343" width="353" height="20.333333333333329"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-dev-btn-notif">
+                                                <rect key="frame" x="0.0" y="68.666666666666657" width="353" height="34.333333333333343"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="filled" title="Send Test Notification (2s)"/>
+                                                <connections>
+                                                    <action selector="sendTestNotificationTapped:" destination="tmk-device-vc" eventType="touchUpInside" id="tmk-dev-act-notif"/>
+                                                </connections>
+                                            </button>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="2. Screen Brightness" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-dev-lbl-bright-hdr">
+                                                <rect key="frame" x="0.0" y="117" width="353" height="20.333333333333343"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Brightness: 50% (original: 50%)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-dev-lbl-bright">
+                                                <rect key="frame" x="0.0" y="151.33333333333334" width="353" height="20.333333333333343"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.050000000000000003" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-dev-sld-bright">
+                                                <rect key="frame" x="-2" y="185.66666666666669" width="357" height="31"/>
+                                                <connections>
+                                                    <action selector="brightnessChanged:" destination="tmk-device-vc" eventType="valueChanged" id="tmk-dev-act-bright"/>
+                                                </connections>
+                                            </slider>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-dev-btn-restore">
+                                                <rect key="frame" x="0.0" y="229.66666666666669" width="353" height="34.333333333333314"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="tinted" title="Restore Original Brightness"/>
+                                                <connections>
+                                                    <action selector="restoreBrightnessTapped:" destination="tmk-device-vc" eventType="touchUpInside" id="tmk-dev-act-restore"/>
+                                                </connections>
+                                            </button>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Simulator Preview: adjusts UIKit screen value in memory only." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-dev-lbl-sim">
+                                                <rect key="frame" x="0.0" y="278" width="353" height="28.666666666666686"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="3. Flashlight (Torch)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-dev-lbl-torch-hdr">
+                                                <rect key="frame" x="0.0" y="320.66666666666669" width="353" height="20.333333333333314"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hardware torch status" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-dev-lbl-torch-cap">
+                                                <rect key="frame" x="0.0" y="355" width="353" height="15.666666666666686"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-dev-row-torch">
+                                                <rect key="frame" x="0.0" y="384.66666666666669" width="353" height="31"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Flashlight" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-dev-lbl-torch-title">
+                                                        <rect key="frame" x="0.0" y="5.3333333333333144" width="72.333333333333329" height="20.333333333333332"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-dev-sw-torch">
+                                                        <rect key="frame" x="304" y="0.0" width="51" height="31"/>
+                                                        <connections>
+                                                            <action selector="torchToggled:" destination="tmk-device-vc" eventType="valueChanged" id="tmk-dev-act-torch"/>
+                                                        </connections>
+                                                    </switch>
+                                                </subviews>
+                                            </stackView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Simulator Preview: Torch OFF" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-dev-lbl-torch-prev">
+                                                <rect key="frame" x="0.0" y="429.66666666666669" width="353" height="14.333333333333314"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                <color key="textColor" systemColor="systemOrangeColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Task Focus Session" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-dev-lbl-sess-hdr">
+                                                <rect key="frame" x="0.0" y="458" width="353" height="20.333333333333314"/>
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Session status: Idle" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-dev-lbl-sess-status">
+                                                <rect key="frame" x="0.0" y="492.33333333333337" width="353" height="20.333333333333371"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-dev-btn-sess-start">
+                                                <rect key="frame" x="0.0" y="526.66666666666663" width="353" height="34.333333333333371"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="tinted" title="Start Focus Session"/>
+                                                <connections>
+                                                    <action selector="startSessionTapped:" destination="tmk-device-vc" eventType="touchUpInside" id="tmk-dev-act-start"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-dev-btn-sess-end">
+                                                <rect key="frame" x="0.0" y="575" width="353" height="34.333333333333371"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="gray" title="End Session &amp; Restore"/>
+                                                <connections>
+                                                    <action selector="endSessionTapped:" destination="tmk-device-vc" eventType="touchUpInside" id="tmk-dev-act-end"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="tmk-device-stack" firstAttribute="top" secondItem="tmk-device-clg" secondAttribute="top" constant="16" id="tmk-dev-c-top"/>
+                                    <constraint firstItem="tmk-device-stack" firstAttribute="bottom" secondItem="tmk-device-clg" secondAttribute="bottom" constant="-24" id="tmk-dev-c-bot"/>
+                                    <constraint firstItem="tmk-device-stack" firstAttribute="leading" secondItem="tmk-device-flg" secondAttribute="leading" constant="20" id="tmk-dev-c-lead"/>
+                                    <constraint firstItem="tmk-device-stack" firstAttribute="trailing" secondItem="tmk-device-flg" secondAttribute="trailing" constant="-20" id="tmk-dev-c-trail"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="tmk-device-clg"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="tmk-device-flg"/>
+                            </scrollView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="tmk-device-safe"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="tmk-device-scroll" firstAttribute="top" secondItem="tmk-device-safe" secondAttribute="top" id="tmk-dev-c-sc-top"/>
+                            <constraint firstItem="tmk-device-scroll" firstAttribute="leading" secondItem="tmk-device-view" secondAttribute="leading" id="tmk-dev-c-sc-lead"/>
+                            <constraint firstItem="tmk-device-scroll" firstAttribute="trailing" secondItem="tmk-device-view" secondAttribute="trailing" id="tmk-dev-c-sc-trail"/>
+                            <constraint firstItem="tmk-device-scroll" firstAttribute="bottom" secondItem="tmk-device-view" secondAttribute="bottom" id="tmk-dev-c-sc-bot"/>
+                        </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="Device" id="tmk-device-navitem"/>
+                    <navigationItem key="navigationItem" title="iPhone Functions" id="tmk-device-navitem"/>
+                    <connections>
+                        <outlet property="brightnessHeaderLabel" destination="tmk-dev-lbl-bright-hdr" id="tmk-dev-out-brighthdr"/>
+                        <outlet property="brightnessLabel" destination="tmk-dev-lbl-bright" id="tmk-dev-out-bright"/>
+                        <outlet property="brightnessRestoreButton" destination="tmk-dev-btn-restore" id="tmk-dev-out-restore"/>
+                        <outlet property="brightnessSimNoticeLabel" destination="tmk-dev-lbl-sim" id="tmk-dev-out-sim"/>
+                        <outlet property="brightnessSlider" destination="tmk-dev-sld-bright" id="tmk-dev-out-slider"/>
+                        <outlet property="notifStatusLabel" destination="tmk-dev-lbl-notif-status" id="tmk-dev-out-notifstatus"/>
+                        <outlet property="notifTestButton" destination="tmk-dev-btn-notif" id="tmk-dev-out-notifbtn"/>
+                        <outlet property="notificationsHeaderLabel" destination="tmk-dev-lbl-notif-hdr" id="tmk-dev-out-notifhdr"/>
+                        <outlet property="scrollView" destination="tmk-device-scroll" id="tmk-dev-out-scroll"/>
+                        <outlet property="sessionEndButton" destination="tmk-dev-btn-sess-end" id="tmk-dev-out-sessend"/>
+                        <outlet property="sessionHeaderLabel" destination="tmk-dev-lbl-sess-hdr" id="tmk-dev-out-sesshdr"/>
+                        <outlet property="sessionStartButton" destination="tmk-dev-btn-sess-start" id="tmk-dev-out-sessstart"/>
+                        <outlet property="sessionStatusLabel" destination="tmk-dev-lbl-sess-status" id="tmk-dev-out-sessstatus"/>
+                        <outlet property="stackView" destination="tmk-device-stack" id="tmk-dev-out-stack"/>
+                        <outlet property="torchCapabilityLabel" destination="tmk-dev-lbl-torch-cap" id="tmk-dev-out-torchcap"/>
+                        <outlet property="torchHeaderLabel" destination="tmk-dev-lbl-torch-hdr" id="tmk-dev-out-torchhdr"/>
+                        <outlet property="torchPreviewLabel" destination="tmk-dev-lbl-torch-prev" id="tmk-dev-out-torchprev"/>
+                        <outlet property="torchSwitch" destination="tmk-dev-sw-torch" id="tmk-dev-out-torchsw"/>
+                        <outlet property="torchTitleLabel" destination="tmk-dev-lbl-torch-title" id="tmk-dev-out-torchtitle"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="tmk-device-resp" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
@@ -154,38 +731,100 @@
                     <view key="view" contentMode="scaleToFill" id="tmk-settings-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-set-stack">
+                                <rect key="frame" x="20" y="127" width="353" height="190"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Signed-in Account" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-set-lbl-acct">
+                                        <rect key="frame" x="0.0" y="0.0" width="353" height="20.333333333333332"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="user@example.com" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-set-lbl-email">
+                                        <rect key="frame" x="0.0" y="32.333333333333343" width="353" height="20.333333333333329"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Provider: Firebase" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-set-lbl-prov">
+                                        <rect key="frame" x="0.0" y="64.666666666666657" width="353" height="18"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="UID: -" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-set-lbl-uid">
+                                        <rect key="frame" x="0.0" y="94.666666666666657" width="353" height="14.333333333333329"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Localization: EN / ES (follows iOS Language)" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-set-lbl-lang">
+                                        <rect key="frame" x="0.0" y="121" width="353" height="15.666666666666657"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tmk-set-btn-signout">
+                                        <rect key="frame" x="0.0" y="148.66666666666666" width="353" height="34.333333333333343"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Sign Out">
+                                            <color key="baseBackgroundColor" systemColor="systemRedColor"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="signOutTapped:" destination="tmk-settings-vc" eventType="touchUpInside" id="tmk-set-act-signout"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="tmk-settings-safe"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" systemColor="systemGroupedBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="tmk-set-stack" firstAttribute="top" secondItem="tmk-settings-safe" secondAttribute="top" constant="24" id="tmk-set-c-top"/>
+                            <constraint firstItem="tmk-set-stack" firstAttribute="leading" secondItem="tmk-settings-view" secondAttribute="leading" constant="20" id="tmk-set-c-lead"/>
+                            <constraint firstItem="tmk-settings-view" firstAttribute="trailing" secondItem="tmk-set-stack" secondAttribute="trailing" constant="20" id="tmk-set-c-trail"/>
+                        </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Settings" id="tmk-settings-navitem"/>
+                    <connections>
+                        <outlet property="accountTitleLabel" destination="tmk-set-lbl-acct" id="tmk-set-out-acct"/>
+                        <outlet property="emailLabel" destination="tmk-set-lbl-email" id="tmk-set-out-email"/>
+                        <outlet property="languageLabel" destination="tmk-set-lbl-lang" id="tmk-set-out-lang"/>
+                        <outlet property="providerLabel" destination="tmk-set-lbl-prov" id="tmk-set-out-prov"/>
+                        <outlet property="signOutButton" destination="tmk-set-btn-signout" id="tmk-set-out-signout"/>
+                        <outlet property="stackView" destination="tmk-set-stack" id="tmk-set-out-stack"/>
+                        <outlet property="uidLabel" destination="tmk-set-lbl-uid" id="tmk-set-out-uid"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="tmk-settings-resp" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1820" y="540"/>
         </scene>
-
-        <!--Calculator Demo View Controller-->
-        <scene sceneID="tmk-demo-scene">
-            <objects>
-                <viewController storyboardIdentifier="CalculatorDemoViewController" id="tmk-demo-vc" customClass="CalculatorDemoViewController" customModule="Taskomatic_iOS" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="tmk-demo-view">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <viewLayoutGuide key="safeArea" id="tmk-demo-safe"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                    </view>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="tmk-demo-resp" userLabel="First Responder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="2600" y="540"/>
-        </scene>
     </scenes>
     <resources>
         <image name="checklist" catalog="system" width="128" height="107"/>
+        <image name="g.circle.fill" catalog="system" width="128" height="123"/>
         <image name="gearshape" catalog="system" width="128" height="123"/>
         <image name="iphone" catalog="system" width="112" height="128"/>
+        <image name="square.grid.2x2.fill" catalog="system" width="128" height="114"/>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemBlueColor">
+            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGroupedBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemOrangeColor">
+            <color red="1" green="0.58431372549019611" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemRedColor">
+            <color red="1" green="0.23137254901960785" blue="0.18823529411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>
